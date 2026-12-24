@@ -1,0 +1,57 @@
+/* Things I’ve made: the apps on a phone, Dock Folders on a Mac, Needledrop on a folding phone. */
+.made { display: grid; grid-template-columns: 7fr 5fr; column-gap: 72px; row-gap: 56px; margin-top: 48px; align-items: center; }
+.made a { color: var(--ink); text-decoration: none; }
+.made h3 { margin: 0; }
+.made a:hover h3 { text-decoration: underline wavy 2px var(--red); text-underline-offset: 6px; }
+.app__text { display: block; margin-top: 6px; font-size: 17px; line-height: 1.5; color: var(--text-secondary); }
+
+.apps { position: relative; --phone: 292px; }
+.apps > .svg { position: absolute; left: 0; top: 0; width: var(--phone); }
+.apps ul { position: relative; margin: 0; padding: 78px 0 60px; list-style: none; }
+.app { display: grid; grid-template-columns: var(--phone) 1fr; align-items: center; min-height: 164px; position: relative; }
+.app__icon { justify-self: center; width: 104px; height: 104px; border: 3px solid var(--ink); border-radius: 26px 24px 27px 23px; transition: rotate 0.3s var(--ease-arrive), scale 0.3s var(--ease-arrive); }
+.app:hover .app__icon, .app:focus-visible .app__icon { rotate: -5deg; scale: 1.1; }
+li:nth-child(2) > .app:hover .app__icon { rotate: 5deg; }
+.callout { position: absolute; left: calc(var(--phone) / 2 + 60px); width: 120px; top: 50%; margin-top: -48px; overflow: visible; }
+.app > span { padding-left: 32px; }
+.apps__note { position: absolute; left: calc(var(--phone) + 32px); bottom: 12px; margin: 0; color: var(--green); }
+
+.made__side { display: flex; flex-direction: column; gap: 40px; }
+.mac { display: block; }
+.mac__art { position: relative; display: block; width: 68%; margin-bottom: 12px; }
+.duo__disc { transform-origin: 318px 150px; }
+.duo:hover .duo__disc, .duo:focus-visible .duo__disc { animation: duo-spin 1.8s linear infinite; }
+@keyframes duo-spin { to { rotate: 360deg; } }
+.mac__art img { position: absolute; left: 53.8%; top: 68.5%; width: 12.5%; height: auto; translate: -50% -50%; border: 2.5px solid var(--ink); border-radius: 26%; transition: translate 0.3s var(--ease-arrive); }
+.mac:hover img, .mac:focus-visible img { translate: -50% -72%; }
+
+@keyframes callout { from { stroke-dashoffset: 260; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .app { view-timeline: --app block; }
+    .callout path { stroke-dasharray: 260; animation: callout linear both; animation-timeline: --app; animation-range: entry 60% cover 40%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app__icon, .mac__art img { transition: none; }
+  .duo:hover .duo__disc, .duo:focus-visible .duo__disc { animation: none; }
+}
+
+@media (max-width: 1080px) {
+  .made { grid-template-columns: 1fr; }
+  .made__side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .mac__art { width: 100%; }
+}
+@media (max-width: 700px) {
+  .made { display: block; margin-top: 32px; }
+  .apps { max-width: 420px; margin: 0 auto 84px; aspect-ratio: 260 / 560; }
+  .apps > .svg { width: 100%; }
+  .apps ul { height: 100%; display: flex; flex-direction: column; justify-content: space-evenly; padding: 72px 34px 40px 36px; }
+  .app { grid-template-columns: 72px 1fr; min-height: 0; align-items: start; }
+  .app__icon { width: 72px; height: 72px; border-radius: 19px 17px 20px 17px; }
+  .callout { display: none; }
+  .app > span { padding-left: 16px; }
+  .app__text { font-size: 16px; line-height: 1.42; }
+  .apps__note { left: 0; right: 0; bottom: -38px; text-align: center; }
+  .made__side { display: flex; margin-top: 52px; }
+}

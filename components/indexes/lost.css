@@ -1,0 +1,55 @@
+/* The 404: a board someone almost wiped, with the way home underneath. */
+body:has([data-world="lost"]) { --board: light-dark(#fffaf0, #17150f); --dot: light-dark(#efe2c6, #332d1f); --paper: light-dark(#ffffff, #262219); --bg-primary: var(--board); }
+
+.lost { gap: 20px; padding-top: 24px; }
+.lost__head { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 6px 32px; max-width: none; }
+.lost__head > :is(h1, p) { grid-column: 1; }
+.lost__head .gr-btn { grid-area: 1 / 2 / 3; align-self: end; }
+
+.wipe { position: relative; aspect-ratio: 1100 / 560; background: var(--board); color: var(--ink); border: 4px solid var(--ink); border-radius: 22px 16px 24px 14px; user-select: none; }
+.wipe canvas { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; border-radius: 16px 11px 18px 10px; touch-action: pan-y; cursor: grab; transition: opacity 0.6s; }
+.wipe canvas:active { cursor: grabbing; }
+.wipe.is-done canvas { opacity: 0; pointer-events: none; }
+.wipe__path { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wipe__path path { stroke-dasharray: 22 18; vector-effect: non-scaling-stroke; }
+.wipe__extras { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wipe__path--tall { display: none; }
+.wipe__places { list-style: none; margin: 0; padding: 0; }
+.wipe__eraser { position: absolute; z-index: 5; left: 17%; top: 84%; width: 112px; translate: -50% -50%; rotate: -14deg; pointer-events: none; filter: drop-shadow(0 5px 4px #00000038); transition: opacity 0.3s; }
+.wipe.is-done .wipe__eraser { opacity: 0; }
+.wipe__tools { gap: 14px; }
+.wipe__tools p { margin: 0; font-size: 18px; }
+@media (scripting: enabled) { .wipe:not(.is-ready) .wipe__scene { opacity: 0.07; } }
+
+.place { position: absolute; z-index: 1; width: var(--w); translate: -50% -50%; }
+.place.is-clear { z-index: 3; }
+.place a { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--ink); text-decoration: none; border-radius: 16px; transition: rotate 0.3s cubic-bezier(0.3, 1.8, 0.5, 1); }
+.place a:hover { rotate: -4deg; }
+.place svg { display: block; width: 100%; height: auto; }
+.place b { padding: 1px 14px 3px; background: var(--paper); border: 2.5px solid var(--ink); border-radius: var(--wonk-sm); font-size: 21px; line-height: 30px; }
+.place a:hover b { background: var(--note); color: #1e1e1e; }
+.wipe__car { width: 46%; rotate: 62deg; margin: -4% 0; }
+.place--home { --w: 27%; left: 81%; top: 46%; }
+.place--home b { margin-top: -10px; font-size: 27px; line-height: 36px; }
+.place--work { --w: 14%; left: 22%; top: 62%; }
+.place--projects { --w: 15%; left: 41%; top: 29%; }
+.place--about { --w: 13%; left: 57%; top: 70%; }
+.place--contact { --w: 13%; left: 11%; top: 24%; }
+@media (prefers-reduced-motion: no-preference) { .place.is-clear a { animation: found 0.5s cubic-bezier(0.3, 1.7, 0.5, 1); } }
+@keyframes found { from { scale: 0.8; } }
+
+@media (max-width: 700px) {
+  .lost__head { grid-template-columns: 1fr; }
+  .lost__head .gr-btn { grid-area: auto; justify-self: start; margin-top: 8px; }
+  .wipe { aspect-ratio: 360 / 640; }
+  .wipe__path--wide, .wipe__extras { display: none; }
+  .wipe__path--tall { display: block; }
+  .wipe__eraser { width: 84px; top: 88%; left: 20%; }
+  .place b { font-size: 18px; line-height: 26px; }
+  .place--home { --w: 58%; left: 54%; top: 20%; }
+  .place--work { --w: 32%; left: 77%; top: 73%; }
+  .place--projects { --w: 34%; left: 25%; top: 47%; }
+  .place--about { --w: 30%; left: 76%; top: 48%; }
+  .place--contact { --w: 32%; left: 27%; top: 74%; }
+}
+@media (prefers-reduced-motion: reduce) { .wipe canvas, .place a, .wipe__eraser { transition: none; } }

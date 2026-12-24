@@ -1,0 +1,74 @@
+/* The Work page: one road, eight stops. The road's lanes are set in Road.tsx. */
+body:has([data-world="work"]) { --board: light-dark(#f2faf0, #111914); --dot: light-dark(#d3e6cf, #26352b); --paper: light-dark(#ffffff, #1a241e); --bg-primary: var(--board); }
+
+.trip { --road: 74px; max-width: 1120px; margin: 0 auto; padding: 40px 24px 110px; }
+.trip-head { display: grid; grid-template-columns: 5fr 7fr; align-items: center; gap: 24px 40px; }
+.trip-head__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
+.trip-head__copy p { margin: 0; }
+
+.trip-head h1 { font-size: clamp(56px, 7.2vw, 86px); }
+.trip-map { position: relative; margin: 34px 14px 0 0; }
+.pin { position: absolute; display: flex; padding: 14px 4px 2px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px 11px 15px 10px; }
+.pin b { position: absolute; left: 8px; top: -15px; padding: 0 9px; background: var(--ink); color: var(--paper); border-radius: 8px 10px 7px 11px; font-size: 15px; line-height: 25px; white-space: nowrap; }
+.pin a { padding: 3px 4px; border-radius: 10px; transition: translate 0.2s var(--ease-arrive); }
+.pin a:hover, .pin a:focus-visible { translate: 0 -5px; }
+.pin svg { display: block; }
+.pin--sf { left: 11%; top: 40%; min-width: 128px; }
+.pin--chicago { left: 48%; top: 25%; min-width: 86px; }
+.pin--columbus { left: 62%; top: 53%; }
+.pin--boston { right: -3%; top: -11%; }
+
+.trip .road-trip { margin-top: -30px; }
+.on-ramp { position: absolute; left: calc(50% - 60px); bottom: calc(100% - 1px); width: 120px; height: calc(11.9cqw + 34px); overflow: visible; pointer-events: none; }
+.on-ramp > path { fill: light-dark(#4b5159, #363c43); }
+.on-ramp > .on-ramp__line { fill: none; stroke: var(--note); stroke-width: 3; stroke-dasharray: 9 8; stroke-linecap: round; }
+.road-end { position: relative; height: 260px; }
+.start-line { position: absolute; left: calc(50% - 130px); bottom: -20px; width: 260px; }
+.trip-end { margin: 26px 0 0; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+
+.stop { position: relative; scroll-margin-top: 20px; outline: none; }
+.stop__cross { position: relative; height: 390px; }
+.stop--first .stop__cross { height: 330px; }
+.stop__scene { position: absolute; top: -10px; width: 46%; }
+.stop--first .stop__scene { top: 0; width: 43%; }
+.stop--left .stop__scene { left: -2%; }
+.stop--right .stop__scene { right: -2%; }
+.stop__body { position: relative; display: grid; align-items: start; padding-bottom: 40px; }
+/* The number signs stand in a row under a short job, and down the far side of the road by a long one. */
+.stop__body { justify-content: space-between; row-gap: 32px; }
+.stop--left .stop__body { grid-template: "side text" "side stats" / 20.5% 63.5%; }
+.stop--right .stop__body { grid-template: "text side" "stats side" / 63.5% 20.5%; }
+.stop--left.stop--long .stop__body { grid-template: "side text" auto "stats text" 1fr / 20.5% 63.5%; }
+.stop--right.stop--long .stop__body { grid-template: "text side" auto "text stats" 1fr / 63.5% 20.5%; }
+.stop--first .stop__text { margin-top: -96px; }
+.stop__text { grid-area: text; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+.stop__text .display-md { font-size: clamp(38px, 5vw, 60px); }
+.stop__doodle { grid-area: side; width: 100%; height: auto; }
+.stop__stats { grid-area: stats; }
+
+.stop--right .city-sign { rotate: 1deg; }
+.stop__roles { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 24px; }
+.stop__roles h3, .stop__roles p { margin: 0; }
+.stop__roles .bullets { margin-top: 8px; font-size: 17px; line-height: 27px; }
+.stop__summary { margin-top: 6px !important; font-size: 17px; line-height: 27px; }
+
+
+
+@media (max-width: 899px) {
+  .trip { --road: 34px; padding: 24px 16px 90px; }
+  .trip-head { grid-template-columns: 1fr; gap: 40px; }
+  .trip-map { margin: 0 6px; }
+  .trip .road-trip { margin-top: 24px; }
+  .on-ramp { display: none; }
+  .stop .stop__cross { height: auto; padding: 34px 0 22px; }
+  .stop .stop__scene { position: static; width: min(100%, 460px); }
+  .stop .stop__body { grid-template: "text" "side" "stats" / 1fr !important; gap: 28px; }
+  .stop__doodle { width: 128px; justify-self: end; margin-top: -84px; pointer-events: none; }
+  .stop--first .stop__text { margin-top: 0; }
+  .road-end { height: 190px; }
+  .start-line { left: -80px; width: 160px; bottom: 0; }
+  .trip-end { align-items: flex-start; }
+}
+@media (max-width: 560px) { .trip-map { margin-right: 0; } .pin { padding: 12px 1px 0; } .pin a { padding: 2px; } .pin svg { width: 34px; height: 29px; } .pin b { font-size: 13px; line-height: 21px; left: 5px; } .pin--sf { min-width: 110px; left: 7%; } .pin--chicago { left: 43%; } .pin--columbus { left: 60%; } .pin--boston { right: 0; } }
+
+@media (prefers-reduced-motion: reduce) { .pin a { transition: none; } }

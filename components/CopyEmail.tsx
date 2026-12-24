@@ -9,8 +9,12 @@ export function CopyEmail() {
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const copy = () => {
-    navigator.clipboard?.writeText(site.email).catch(() => {});
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(site.email);
+    } catch {
+      return;
+    }
     setCopied(true);
     clearTimeout(timer.current);
     timer.current = setTimeout(() => setCopied(false), 2500);

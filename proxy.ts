@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { markdownFor, notFoundMarkdown } from "@/lib/markdown";
+import { markdownFor, markdownHeaders, notFoundMarkdown } from "@/lib/markdown";
 
 // Weight of a media type in an Accept header ("text/markdown, text/html;q=0.9" → 1 and 0.9).
 function weight(accept: string, type: string) {
@@ -19,17 +19,15 @@ export function proxy(req: NextRequest) {
   const accept = req.headers.get("accept") ?? "";
   const md = weight(accept, "text/markdown");
   if (md === 0 || md < weight(accept, "text/html")) return;
-  const body = markdownFor(req.nextUrl.pathname);
+  const path = req.nextUrl.pathname;
+  const body = markdownFor(path);
   return new NextResponse((body ?? notFoundMarkdown) + "\n", {
     status: body ? 200 : 404,
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      Vary: "Accept",
-      "Cache-Control": "public, max-age=0, s-maxage=3600",
-    },
+    headers: { ...markdownHeaders(path, !!body), "Cache-Control": "public, max-age=0, s-maxage=3600" },
   });
 }
 
+// Pages only: no files (anything with an extension, <path>.md included).
 export const config = {
-  matcher: ["/((?!api|md|_next|src|img|icons|llms|favicon|robots|sitemap|opengraph-image).*)"],
+  matcher: ["/((?!api/|md/|_next/|opengraph-image|.*\\.[a-z0-9]+$).*)"],
 };

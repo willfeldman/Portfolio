@@ -1,0 +1,37 @@
+/* The bottom of the whiteboard. The marker tray floats over the last 58px. */
+footer.site-footer { overflow: clip; border-top: 0; }
+.ft { max-width: 1248px; margin: 0 auto; padding: 64px 24px 84px; }
+.ft-talk { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0 32px; }
+.ft-talk > div { padding-bottom: 48px; }
+.ft-talk h2 { margin: 0 0 28px; font-size: min(15.6vw, 200px); line-height: 0.9; font-weight: 800; letter-spacing: -0.035em; font-variation-settings: "BNCE" 16, "INFM" 40; }
+.ft-links { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 3px solid var(--ink); }
+.ft-links a { display: block; padding: 10px 0; color: var(--ink); font-size: 18px; line-height: 24px; font-weight: 600; text-decoration: none; }
+.ft-links a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2.5px; text-underline-offset: 5px; }
+
+.ft-five { position: relative; width: 280px; padding: 0; border: 0; background: none; color: var(--red); cursor: pointer; touch-action: manipulation; }
+.ft-five svg { display: block; width: 100%; height: auto; overflow: visible; clip-path: inset(-60px -60px 0 -60px); }
+.ft-five__says { position: absolute; right: 88%; top: 30%; width: max-content; max-width: 150px; rotate: -5deg; font-family: var(--hand); font-size: 24px; line-height: 27px; font-weight: 600; text-align: right; }
+.ft-five__arm { transform-origin: 124px 330px; transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.6, 1); }
+.ft-five:hover .ft-five__arm { transform: rotate(6deg); }
+.ft-five:active .ft-five__arm { transform: translateY(16px) scale(0.95); transition-duration: 0.05s; }
+@keyframes ft-burst { from { scale: 0.7; opacity: 0; } 30% { scale: 1.06; opacity: 1; } 70% { opacity: 1; } to { opacity: 0; } }
+.ft-five__burst { transform-origin: 140px 130px; animation: ft-burst 0.8s ease-out both; }
+
+@media (max-width: 1100px) {
+  .ft-five { width: 220px; }
+  .ft-five__says { right: 82%; top: -4%; font-size: 21px; line-height: 24px; }
+}
+@media (max-width: 760px) {
+  .ft { padding: 40px 16px 76px; }
+  .ft-talk { grid-template-columns: 1fr; }
+  .ft-talk > div { padding-bottom: 20px; }
+  .ft-talk h2 { font-size: 20vw; margin-bottom: 20px; }
+  .ft-five { width: 190px; justify-self: end; margin-right: 12px; }
+  .ft-five__says { right: 96%; top: 38%; }
+  .ft-links { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ft-five__arm { transition: none; }
+  .ft-five:hover .ft-five__arm, .ft-five:active .ft-five__arm { transform: none; }
+  .ft-five__burst { animation: none; }
+}

@@ -1,0 +1,52 @@
+/* Needledrop: a turntable you can play, on the app's own dark teal. */
+.nd-hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 28px 56px; align-items: center; }
+.nd-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.nd-photo { margin: 24px 0 0; rotate: 2deg; }
+.nd-photo img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 7px #00000059); }
+.nd-photo figcaption { margin-top: 10px; text-align: right; }
+.nd-hero h1 { grid-column: 1 / -1; margin: 0; font: 700 clamp(60px, 15.2vw, 184px) / 0.9 var(--pen); font-variation-settings: "BNCE" 20, "INFM" 70; letter-spacing: -0.04em; color: #f26b3a; }
+.nd-hero p { margin: 0; max-width: 640px; }
+.nd-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 28px; }
+.nd-head h2 { margin: 0; }
+.nd-head p { flex: 1 1 380px; margin: 0; max-width: 620px; font-size: 18px; line-height: 27px; color: var(--text-secondary); }
+
+.nd-player { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 24px 48px; align-items: center; margin-top: 28px; }
+.nd-deck { width: 100%; height: auto; overflow: visible; user-select: none; -webkit-user-select: none; }
+.nd-disc { cursor: grab; touch-action: pan-y; }
+.nd-arm { cursor: grab; touch-action: none; }
+.nd-disc:active, .nd-arm:active { cursor: grabbing; }
+.nd-band { fill: none; stroke: #3b4145; stroke-width: 2; }
+.nd-song { fill: none; stroke: #ffffff; opacity: 0.16; }
+.nd-shine { fill: #ffffff; opacity: 0.07; }
+
+.nd-album { margin: 0 0 14px; display: flex; flex-direction: column; font-size: 18px; }
+.nd-album b { font-family: var(--pen); font-size: 34px; line-height: 1.1; }
+.nd-album span { color: var(--text-secondary); }
+.nd-sleeve ol { margin: 0; padding: 0; list-style: none; }
+.nd-sleeve li button { width: 100%; display: grid; grid-template-columns: 26px 1fr auto; align-items: center; min-height: 46px; padding: 0 14px; border: 2px solid transparent; border-radius: var(--wonk-sm); background: none; color: var(--ink); font: inherit; font-size: 18px; text-align: left; cursor: pointer; }
+.nd-sleeve li button:hover { border-color: var(--ink); }
+.nd-sleeve li button[aria-current] { background: var(--ink); color: #08242c; }
+.nd-now { display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; gap: 12px; margin-top: 18px; font-variant-numeric: tabular-nums; }
+.nd-now > i { height: 8px; border-radius: 6px; background: #ffffff2e; overflow: hidden; }
+.nd-now > i > i { display: block; height: 100%; background: var(--ink); transform-origin: left; }
+.nd-play { width: 58px; height: 58px; padding: 0; border: 0; border-radius: 50% 48% 51% 49%; background: #f26b3a; cursor: pointer; transition: scale 0.2s var(--ease-arrive); }
+.nd-play:hover { scale: 1.07; }
+.nd-play svg { display: block; width: 34px; margin: auto; fill: #08242c; stroke: #08242c; stroke-width: 2; stroke-linejoin: round; }
+
+.nd-folds { display: flex; flex-direction: column; gap: 32px; }
+.nd-folds h2 { margin: 0; }
+.nd-row { display: flex; gap: 28px; }
+.nd-row figure { margin: 0; min-width: 0; }
+.nd-row img { display: block; width: 100%; height: auto; border: 3px solid var(--ink); border-radius: 30px 27px 31px 28px; }
+.nd-row figcaption { margin-top: 12px; font-size: 17px; line-height: 25px; color: var(--text-secondary); }
+.nd-row figcaption b { display: block; color: var(--ink); }
+
+@media (max-width: 800px) {
+  .nd-hero { grid-template-columns: minmax(0, 1fr); }
+  .nd-player { grid-template-columns: minmax(0, 1fr); }
+  .nd-deck { order: -1; }
+  .nd-row { gap: 14px; }
+  .nd-row img { border-width: 2px; border-radius: 16px 14px 17px 15px; }
+  .nd-row figcaption { font-size: 15px; line-height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { .nd-play { transition: none; } }

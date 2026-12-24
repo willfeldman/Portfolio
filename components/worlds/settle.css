@@ -1,0 +1,179 @@
+/* Settle: one long horizon, seen early through a telescope. */
+@property --st-t { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+.world[data-world="settle"] { overflow-x: clip; }
+.st { --st-line: light-dark(#8fb8e0, #3d6690); --st-sky: light-dark(#dcefff, #1a3350); --st-rock: light-dark(#27415c, #081019); --st-crack: light-dark(#7fa3c7, #4a6d90); gap: 0; }
+
+/* ---------- Title, in the sky ---------- */
+.st-head { display: grid; grid-template-columns: minmax(0, 1fr) 332px; align-items: end; gap: 24px 36px; margin-top: 18px; }
+.st-head h1 { margin: 0; font-family: var(--pen); font-weight: 700; font-variation-settings: "BNCE" 12, "INFM" 50; font-size: clamp(52px, 5.9vw, 85px); line-height: 1.06; letter-spacing: -0.02em; }
+.st-head > div { display: flex; flex-direction: column; gap: 14px; }
+.st-head p { margin: 0; }
+/* The logo and both links share this narrow column's one line. */
+.st-head .work-logo ~ .gr-btn > svg:last-child { display: none; }
+.st-head .subhead { font-size: 20px; line-height: 1.4; }
+.st-example { position: relative; z-index: 2; margin: 34px 0 0; font-size: 17px; line-height: 26px; font-weight: 500; color: var(--text-secondary); }
+.st-example .gr-badge { margin-right: 6px; color: var(--ink); background: var(--yellow-fill); }
+
+/* ---------- The lookout ---------- */
+.st-stage { container-type: inline-size; display: grid; margin-inline: calc(50% - 50vw); overflow-x: clip; }
+.st-scene, .st-signs {
+  --w: max(100cqw, 1180px);
+  --u: calc(var(--w) / 1600);
+  --horizon: calc(var(--u) * 340);
+  --d: clamp(212px, 19cqw, 340px);
+  --eye-y: calc(var(--horizon) + 28px + 72px * var(--man, 1));
+}
+.st-scene {
+  --z: 1.42;
+  --at: calc(var(--u) * (170 + 1260 * var(--st-t)));
+  --pan: calc((100cqw - var(--w)) * var(--st-t));
+  --lx: calc(var(--at) + var(--pan));
+  --ly: calc(var(--u) * 186);
+  --turn: atan2(calc(var(--ly) - var(--eye-y)), calc(var(--lx) - 50cqw));
+  grid-area: 1 / 1; position: relative; height: calc(var(--eye-y) + 258px * var(--man, 1)); transition: --st-t 0.8s var(--ease-travel);
+}
+.st-scene.is-intro { animation: st-rewind 2.2s var(--ease-travel) 0.5s backwards; }
+.st-scene.is-held { transition: none; }
+@keyframes st-rewind { from { --st-t: 1; } }
+
+.st-reach { position: absolute; inset: 0 0 auto; height: var(--horizon); touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.is-held .st-reach { cursor: grabbing; }
+.st-world { width: var(--w); transform: translateX(var(--pan)); }
+.st-horizon { display: block; width: 100%; height: auto; overflow: visible; }
+.st-t { font-family: var(--hand); font-weight: 700; fill: var(--ink); }
+.st-t--inv { fill: var(--board); }
+.st-haze { --ink: var(--st-line); --red: var(--st-line); --orange: var(--st-line); --yellow: var(--board); --green: var(--st-line); --teal: var(--st-line); --blue: var(--st-line); --hair: var(--st-line); --text-tertiary: var(--st-line); --paper: var(--board); --skin: var(--board); --red-fill: var(--board); --orange-fill: var(--board); --yellow-fill: var(--board); --green-fill: var(--board); --teal-fill: var(--board); --blue-fill: var(--board); --violet-fill: var(--board); --gray-fill: var(--board); }
+
+.st-lens { position: absolute; left: 0; top: 0; width: var(--d); height: var(--d); transform: translate(calc(var(--lx) - var(--d) / 2), calc(var(--ly) - var(--d) / 2)); border-radius: 50%; }
+.st-lens:focus-visible { outline-offset: 10px; border-radius: 50%; }
+.st-glass { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--st-sky); }
+.st-glass svg { position: absolute; left: 0; top: 0; width: calc(var(--w) * var(--z)); height: auto; transform: translate(calc(var(--d) / 2 - var(--at) * var(--z)), calc(var(--d) / 2 - var(--ly) * var(--z))); }
+.st-rim { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; }
+.st-rim circle:first-child { stroke: var(--yellow); stroke-width: 9; }
+.st-rim path { stroke: light-dark(#ffffff, #ffffffb0); stroke-width: 6; stroke-linecap: round; }
+
+.st-beam { position: absolute; left: 50cqw; top: calc(var(--eye-y) - var(--d) / 2); width: hypot(calc(var(--lx) - 50cqw), calc(var(--ly) - var(--eye-y))); height: var(--d); transform-origin: 0 50%; rotate: var(--turn); pointer-events: none; }
+.st-beam svg { display: block; width: 100%; height: 100%; }
+.st-beam__light { fill: var(--yellow-fill); opacity: 0.55; }
+.st-beam__edge { fill: none; stroke: var(--yellow); stroke-width: 2.5; stroke-dasharray: 9 9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+
+.st-ticks { position: relative; z-index: 1; }
+.st-ticks button { position: absolute; left: 0; top: calc(var(--horizon) - 6px); transform: translateX(calc(var(--u) * (170 + 315 * var(--i)) + var(--pan) - 50%)); height: 36px; padding: 0 12px; border: 2px solid transparent; border-radius: var(--wonk-sm); background: var(--board); color: var(--text-secondary); font-size: 16px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.st-ticks button:hover { border-color: var(--ink); color: var(--ink); }
+.st-ticks button[aria-pressed="true"] { background: var(--yellow-fill); border-color: var(--ink); color: var(--ink); }
+
+.st-note { position: absolute; margin: 0; font-size: 19px; pointer-events: none; }
+.st-note--here { left: calc(var(--u) * 170 + var(--d) / 2 + 58px); top: 16px; width: 150px; opacity: calc(1 - var(--st-t) * 9); }
+.st-note--here .svg { position: absolute; right: 100%; top: 10px; width: 66px; }
+.st-note--late { left: calc(var(--u) * 1432 + var(--pan)); top: -30px; width: 140px; margin-left: -70px; color: var(--red); text-align: center; opacity: calc(8 - var(--st-t) * 10); }
+.st-note--late .svg { position: absolute; left: 50%; top: 100%; width: 44px; }
+
+.st-lookout { position: absolute; pointer-events: none; left: 50cqw; top: var(--eye-y); }
+.st-tube { position: absolute; left: -20px; top: -30px; width: 140px; height: 60px; overflow: visible; transform-origin: 20px 30px; rotate: var(--turn); scale: var(--man, 1); }
+.st-man { position: absolute; left: -210px; top: -72px; width: 420px; height: 330px; overflow: visible; transform-origin: 210px 72px; scale: var(--man, 1); }
+.st-rock { fill: var(--st-rock); }
+.st-cracks { --ink: var(--st-crack); opacity: 0.55; }
+.st-cracks > path { fill: none; stroke: var(--st-crack); stroke-width: 2; stroke-linecap: round; }
+.st-fog { position: absolute; left: -50cqw; top: calc(204px * var(--man, 1)); width: 100cqw; height: 74px; }
+.st-fog path { fill: var(--board); stroke: var(--st-line); stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.st-scarf { transform-box: fill-box; transform-origin: 0 40%; animation: st-wind 2.6s ease-in-out infinite; }
+@keyframes st-wind { 0%, 100% { transform: rotate(-3deg); } 35% { transform: rotate(5deg) scaleX(1.06); } 70% { transform: rotate(-7deg) scaleX(0.96); } }
+
+/* What the telescope sees. Every sign is on the page; the one in focus shows. */
+.st-signs { grid-area: 1 / 1; align-self: start; justify-self: center; display: grid; width: 100%; max-width: 1120px; margin: calc(var(--horizon) + 66px) 0 0; padding: 0 24px; list-style: none; pointer-events: none; }
+.st-signs li { grid-area: 1 / 1; display: grid; grid-template-columns: 1fr 1fr; gap: 0 420px; visibility: hidden; pointer-events: auto; }
+.st-signs li.is-now { visibility: visible; animation: st-focus 0.45s var(--ease-arrive); }
+@keyframes st-focus { from { filter: blur(5px); opacity: 0; } }
+.st-signs p, .st-signs h3 { margin: 0; }
+.st-signs p { font-size: 18px; line-height: 27px; text-wrap: pretty; }
+.st-signs h3 { margin-bottom: 8px; font-size: 30px; line-height: 1.12; text-wrap: balance; }
+.st-signs .st-when { margin-bottom: 6px; font-size: 16px; font-weight: 700; color: var(--blue); }
+.st-steps { display: none; }
+
+/* ---------- The head start ---------- */
+.st-race { position: relative; isolation: isolate; display: flex; flex-direction: column; gap: 92px; margin-top: 110px; }
+.st-race h2 { max-width: 900px; }
+.st-lane { display: flex; flex-direction: column; gap: 14px; }
+.st-lane p { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 18px; line-height: 27px; }
+.st-lane p b { font-family: var(--pen); font-size: 27px; line-height: 1.15; }
+.st-lane--late p { max-width: calc(100% - 190px); }
+.st-lane--early p { padding-left: 142px; }
+.st-track { height: 54px; }
+.st-track--empty { border: 2.5px dashed var(--text-tertiary); border-radius: 10px; }
+.st-go { position: absolute; right: -2px; top: -2px; bottom: -2px; width: var(--window); }
+.st-runner { position: absolute; right: -8px; bottom: calc(100% - 3px); width: 172px; overflow: visible; }
+.st-stroller { position: absolute; left: 0; bottom: calc(100% - 3px); width: 126px; overflow: visible; }
+.st-flag { position: absolute; left: calc((100% - var(--window)) * var(--i) / 4 + 12px); top: 13px; padding: 0 9px; border-radius: var(--wonk-sm); background: var(--board); font-weight: 600; font-size: 16px; line-height: 28px; }
+.st-quiet { position: absolute; left: 20px; top: 12px; color: var(--text-tertiary); font-size: 17px; line-height: 26px; }
+.st-days { position: absolute; right: 0; top: calc(100% + 8px); padding: 2px 0 2px 6px; background: var(--board); font-size: 20px; line-height: 1; color: var(--red); }
+.st-race::after { content: ""; position: absolute; z-index: -1; right: var(--window); bottom: 34px; height: 300px; border-left: 2.5px dashed var(--red); }
+.st-day { position: absolute; right: 0; bottom: 0; width: calc(var(--window) * 2); min-width: 80px; margin: 0; text-align: center; font-weight: 700; color: var(--red); }
+.st-scale { margin: -78px 0 0; }
+
+/* ---------- The numbers, up in lights ---------- */
+.st-proof { --f: clamp(108px, 24vw, 330px); margin: 130px 0 0; }
+.st-rally { position: relative; isolation: isolate; }
+.st-proof dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; align-items: end; }
+.st-proof dd { margin: 0; font-family: var(--pen); font-weight: 700; font-variation-settings: "BNCE" 12, "INFM" 50; line-height: 1; }
+.st-sign { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; }
+.st-sign dt { order: 2; margin-top: 6px; font-size: 24px; line-height: 1.2; font-weight: 600; }
+.st-sign dd { display: flex; font-size: var(--f); }
+.st-sign dd span { position: relative; color: var(--paper); -webkit-text-stroke: 0.045em var(--ink); paint-order: stroke fill; }
+.st-sign dd span::after { content: attr(data-c) / ""; position: absolute; inset: 0; -webkit-text-stroke: 0; color: transparent; background: repeating-linear-gradient(-41deg, var(--yellow) 0 0.018em, transparent 0.018em 0.05em); background-clip: text; -webkit-background-clip: text; }
+.st-sign dd span:nth-child(1) { rotate: -5deg; translate: 0 0.06em; }
+.st-sign dd span:nth-child(2) { rotate: 2deg; }
+.st-sign dd span:nth-child(4) { rotate: -2deg; translate: 0 -0.02em; }
+.st-sign dd span:nth-child(5) { rotate: 5deg; translate: 0 0.05em; }
+.st-hill { position: absolute; z-index: -2; left: calc(50% - 50vw); bottom: 0; width: 100vw; height: calc(100% - var(--f) * 0.9); }
+.st-hill path { fill: var(--green-fill); stroke: var(--green); stroke-width: 3; vector-effect: non-scaling-stroke; }
+.st-placard { z-index: 0; min-height: 168px; margin-top: 40px; padding: 20px 22px; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; }
+.st-placard::after { content: ""; position: absolute; z-index: -2; left: 50%; top: 96%; width: 13px; height: 196px; border: 2.5px solid var(--ink); background: var(--orange-fill); }
+.st-placard dt { font-size: 18px; line-height: 25px; font-weight: 500; }
+.st-placard dd { font-size: 64px; }
+.st-placard:nth-child(2) { rotate: -3deg; }
+.st-placard:nth-child(3) { rotate: 1.5deg; margin-bottom: 26px; }
+.st-placard:nth-child(3)::after { height: 226px; }
+.st-placard:nth-child(4) { rotate: 3.5deg; }
+.st-crowd { position: relative; z-index: 1; display: block; width: 100vw; height: 170px; margin: 34px calc(50% - 50vw) 0; }
+
+.st > .split { margin-top: 110px; }
+.st .prose h2 { font-size: clamp(28px, 3.8vw, 42px); line-height: 1.12; }
+.st > .chapters { margin-top: 110px; }
+.st > .pager { margin-top: 90px; }
+
+@media (max-width: 900px) {
+  .st-head { grid-template-columns: 1fr; align-items: start; }
+  .st-head > div { max-width: 560px; }
+  .st-stage { --man: 0.8; }
+  .st-hill { left: calc(50% - 120vw); width: 240vw; }
+  .st-sign dt { text-align: center; }
+  .st-placard { padding: 16px 18px; }
+  .st-placard dd { font-size: 46px; white-space: nowrap; }
+  .st-scene { height: calc(var(--eye-y) + 244px); }
+  .st-signs { grid-area: 2 / 1; margin-top: 0; max-width: 640px; }
+  .st-signs li { grid-template-columns: 1fr; gap: 18px; align-content: start; }
+  .st-steps { grid-area: 3 / 1; display: flex; justify-content: center; gap: 10px; margin-top: 24px; }
+  .st-race { margin-top: 88px; }
+}
+@media (max-width: 640px) {
+  .st-stage { --man: 0.68; }
+  .st-fog { height: 44px; }
+  .st-scene { height: calc(var(--eye-y) + 180px); }
+  .st-head h1 { font-size: 13.2vw; text-wrap: balance; }
+  .st-head br { display: none; }
+  .st-example { margin-top: 28px; }
+  .st-note--here { left: calc(var(--u) * 170 + var(--d) / 2 + 46px); width: 108px; font-size: 17px; }
+  .st-note--here .svg { width: 46px; }
+  .st-signs { padding: 0 16px; }
+  .st-lane p { flex-direction: column; }
+  .st-lane--early p { padding-right: 34px; }
+  .st-flag { font-size: 0; width: 12px; height: 12px; padding: 0; top: 16px; background: var(--ink); }
+  .st-placard { grid-column: 1 / -1; min-height: 0; margin-top: 34px; }
+  .st-placard dd { font-size: 60px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-scene { transition: none; }
+  .st-scene.is-intro, .st-scarf, .st-signs li.is-now { animation: none; }
+}

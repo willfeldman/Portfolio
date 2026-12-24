@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { cannedAnswers, guessSources, sourceFor, type Source } from "@/lib/ask-answers";
 import { Icon } from "./Icon";
 
-const loopLines = ["ho-l1", "ho-l2", "ho-l3"];
 const MAX_QUESTION = 280;
 
 type Live = { question: string; answer: string; sources: Source[]; status: "thinking" | "streaming" | "done" };
@@ -45,7 +44,6 @@ export function AskPanel({ onUnavailable }: { onUnavailable: () => void }) {
   }, [full]);
 
   const arrive = flip ? "m-in-b" : "m-in";
-  const looping = picked === null && live === null;
 
   const pick = (i: number) => {
     abort.current?.abort();
@@ -95,14 +93,11 @@ export function AskPanel({ onUnavailable }: { onUnavailable: () => void }) {
 
   const canned = cannedAnswers[picked ?? 0];
   const question = live ? live.question : canned.question;
-  const thinking = looping || live?.status === "thinking";
 
   return (
     <section className={`ask-panel${full ? " is-full" : ""}`} aria-label="Ask about Will">
       <div className="ask-panel__head">
-        <span className="caption" style={{ fontWeight: 500 }}>
-          Ask about Will
-        </span>
+        <b>Ask about Will</b>
         <button
           ref={fullButton}
           className="gr-btn gr-btn--ghost gr-btn--icon"
@@ -115,13 +110,13 @@ export function AskPanel({ onUnavailable }: { onUnavailable: () => void }) {
         </button>
       </div>
 
-      <div key={`q-${flip}`} className={`ask-q ${looping ? "ho-q" : arrive}`}>
+      <div key={`q-${flip}`} className={`ask-q ${arrive}`}>
         {question}
       </div>
 
       <div className="ask-body" aria-live="polite">
-        {thinking && (
-          <div className={`ask-think${looping ? " ho-think is-loop" : ` ${arrive}`}`} aria-hidden={looping}>
+        {live?.status === "thinking" && (
+          <div className={`ask-think ${arrive}`}>
             Thinking <span className="ho-dot">·</span>
             <span className="ho-dot">·</span>
             <span className="ho-dot">·</span>
@@ -132,7 +127,7 @@ export function AskPanel({ onUnavailable }: { onUnavailable: () => void }) {
         ) : (
           <p key={`a-${flip}`} className="ask-answer">
             {canned.chunks.map((text, i) => (
-              <span key={i} className={looping ? loopLines[i] : arrive} style={{ "--i": i * 4, display: "inline" } as React.CSSProperties}>
+              <span key={i} className={arrive} style={{ "--i": i * 4, display: "inline" } as React.CSSProperties}>
                 {text}
               </span>
             ))}
@@ -143,7 +138,7 @@ export function AskPanel({ onUnavailable }: { onUnavailable: () => void }) {
             {(live ? live.sources : canned.sources).map((s, i) => (
               <a
                 key={s.href}
-                className={`ask-source ${looping ? "ho-src" : arrive}`}
+                className={`ask-source ${arrive}`}
                 href={s.href}
                 style={{ "--i": (live ? 0 : 14) + i } as React.CSSProperties}
               >

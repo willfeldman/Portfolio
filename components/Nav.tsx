@@ -16,7 +16,6 @@ export function Nav() {
     <header className="site-header">
       <nav aria-label="Main" className="site-nav">
         <Link href="/" className="site-brand">
-          <img src={site.memoji} alt="" width={36} height={36} />
           <span>{site.name}</span>
         </Link>
         <div className="site-nav__links">
@@ -33,7 +32,7 @@ export function Nav() {
               </Link>
             );
           })}
-          <Link href="/contact" className="gr-btn gr-btn--outline site-nav__cta">
+          <Link href="/contact" className="gr-btn gr-btn--outline site-nav__cta" aria-current={pathname === "/contact" ? "page" : undefined}>
             <span>Get in touch</span>
           </Link>
         </div>

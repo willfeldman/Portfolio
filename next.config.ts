@@ -2,6 +2,11 @@ import type { NextConfig } from "next";
 import { withBotId } from "botid/next/config";
 
 const nextConfig: NextConfig = {
+  // app/global-not-found.tsx: the site has several root layouts, so no single one can hold the 404.
+  experimental: { globalNotFound: true },
+  devIndicators: false,
+  // Lets a phone on the same Wi-Fi or Tailscale use the dev server (npm run dev, then this Mac's address).
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "100.*.*.*", "*.local", "**.ts.net"],
   // Every page has a Markdown twin at the same path plus .md (see app/md and proxy.ts).
   async rewrites() {
     return [

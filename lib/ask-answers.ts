@@ -3,20 +3,18 @@ import { experiences, projects, site } from "@/content/site";
 export type Source = { label: string; href: string; icon: string };
 export type CannedAnswer = { question: string; chip: string; chunks: string[]; sources: Source[] };
 
-const [settle, toast] = experiences;
-const oldest = projects[projects.length - 1];
-const me = site.memoji;
+const settle = experiences[0];
+const me = "/icons/favicon.svg";
 
 // Answers to the suggested questions are written ahead of time from the site's own data,
 // so the first impression never spends AI credits. Only typed questions call the model.
 export const cannedAnswers: CannedAnswer[] = [
   {
     question: "What is Will working on?",
-    chip: "What’s he working on?",
+    chip: "What’s Will working on?",
     chunks: [
-      `He co-founded ${settle.company}, `,
-      "which helps public-sector revenue teams find and act on opportunities early. ",
-      `Before that, he was a ${toast.positions[0].title} at ${toast.company}.`,
+      "Will Feldman is a co-founder of Settle, a software company that helps public sector sales teams find opportunities before an RFP goes public and win contracts. ",
+      "Before that, Will worked at Toast, most recently as a Senior Product Manager.",
     ],
     sources: [
       { label: "usesettle.com", icon: settle.logo, href: settle.url! },
@@ -24,19 +22,25 @@ export const cannedAnswers: CannedAnswer[] = [
     ],
   },
   {
-    question: "What has he built?",
-    chip: "What has he built?",
+    question: "What has Will built?",
+    chip: "What has Will built?",
     chunks: [
-      `${projects.length} projects since high school, `,
-      `from ${oldest.title} on the App Store in ${oldest.made} `,
-      "to Supper, an AI cooking companion for iPhone, and MINDPRINT in 2026.",
+      "Will Feldman has three apps on the App Store: In Reserve for tracking workouts, Atlas for learning geography and Supper for cooking with what’s on hand. ",
+      "Will also built Dock Folders, which brings iPhone-style folders to the Mac Dock. ",
+      `The site covers ${projects.length} projects going back to high school.`,
     ],
-    sources: [{ label: "willfeldman.com/projects", icon: me, href: "/projects" }],
+    sources: [
+      { label: "willfeldman.com/projects", icon: me, href: "/projects" },
+      { label: "App Store", icon: projects.find((p) => p.slug === "in-reserve")!.icon!, href: site.appStore },
+    ],
   },
   {
-    question: "How can I reach him?",
-    chip: "How do I reach him?",
-    chunks: [`The quickest way is email: ${site.email}. `, "He’s also on LinkedIn, ", "and on GitHub as willfeldman."],
+    question: "How can I reach Will?",
+    chip: "How do I reach Will?",
+    chunks: [
+      `Email Will Feldman at ${site.email}. `,
+      "You can also find Will on LinkedIn at linkedin.com/in/feldmanwill and GitHub at github.com/willfeldman.",
+    ],
     sources: [{ label: "willfeldman.com/contact", icon: me, href: "/contact" }],
   },
 ];
@@ -47,10 +51,10 @@ export function guessSources(text: string): Source[] {
   const t = text.toLowerCase();
   const paths: string[] = [];
   for (const e of experiences) if (t.includes(e.company.split(":")[0].toLowerCase())) paths.push(`/work/${e.slug}`);
-  for (const p of projects) if (t.includes(p.title.toLowerCase())) paths.push(p.page ? p.href : "/projects");
+  for (const p of projects) if (t.includes(p.title.toLowerCase())) paths.push(p.page ? `/projects/${p.slug}` : "/projects");
   if (/college|university|northeastern|school|graduat|degree|award|club|organization/.test(t)) paths.push("/about");
   if (/email|contact|reach|linkedin|github/.test(t)) paths.push("/contact");
-  if (/project|built|made|app\b/.test(t)) paths.push("/projects");
+  if (/project|built|made|apps?\b/.test(t)) paths.push("/projects");
   if (/job|role|work|career|experience/.test(t)) paths.push("/work");
   return [...new Set(paths)].slice(0, 3).map((p) => sourceFor(p)!).filter(Boolean);
 }

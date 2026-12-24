@@ -1,0 +1,62 @@
+/* The diagram. Positions are in drawing units; --u is the size of one unit on screen. */
+.map { container-type: inline-size; view-timeline: --map block; }
+.map__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-bottom: 18px; }
+.map__bar p { margin: 0; }
+.map__stage { position: relative; --u: calc(100cqw / 1240); height: calc(740 * var(--u)); }
+.map__stage ul { margin: 0; padding: 0; list-style: none; }
+.map__spot, .map__label, .map__band { --x: var(--wide-x); --y: var(--wide-y); --w: var(--wide-w); --h: var(--wide-h); position: absolute; left: calc(var(--x) * var(--u)); top: calc(var(--y) * var(--u)); }
+.map__ink { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.map__ink path { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.map__ink--mid, .map__ink--small { display: none; }
+.map__ink .map__loop { stroke: var(--green); stroke-width: 2.6; stroke-dasharray: 11 10; fill: color-mix(in srgb, var(--green-fill) 22%, transparent); }
+
+.map__spot { width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); margin: calc(var(--h) * var(--u) / -2) 0 0 calc(var(--w) * var(--u) / -2); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--ink); text-decoration: none; text-align: center; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; will-change: transform; }
+.map__spot:hover { color: var(--ink); }
+.map__spot:active { cursor: grabbing; }
+.map__spot .frame { z-index: 0; transition: translate 0.2s var(--ease-arrive); }
+.map__spot > :not(.frame) { position: relative; z-index: 1; }
+.map__box [data-doodle] { width: auto; height: calc((var(--h) - 88) * var(--u)); margin-bottom: calc(8 * var(--u)); transition: rotate 0.3s var(--ease-arrive), scale 0.3s var(--ease-arrive); }
+.map__box:hover [data-doodle], .map__box:focus-visible [data-doodle] { rotate: -4deg; scale: 1.09; }
+.map__box:hover .frame { translate: -2px -2px; }
+.map__name { font-size: calc(24 * var(--u)); line-height: 1.15; font-weight: 700; font-variation-settings: "BNCE" 12, "INFM" 50; }
+.map__kind { font-size: calc(15.5 * var(--u)); line-height: 1.25; text-wrap: balance; }
+.map__me { filter: none; border-radius: 50%; }
+.map__me .will-badge { width: auto; height: calc(var(--h) * var(--u) - 14 * var(--u)); }
+.map__me .map__name { position: absolute !important; bottom: calc(-22 * var(--u)); color: var(--red); }
+
+.map__label, .map__band { z-index: 1; width: max-content; max-width: calc(var(--w) * var(--u)); translate: -50% -50%; font-size: calc(18 * var(--u)); line-height: 1.2; font-weight: 600; text-align: center; text-wrap: balance; pointer-events: none; -webkit-text-stroke: 13px var(--board); paint-order: stroke fill; }
+.map .map__band { max-width: none; color: var(--green); }
+
+@container (max-width: 900px) {
+  .map__stage { --u: calc(100cqw / 720); height: calc(860 * var(--u)); }
+  .map__spot, .map__label, .map__band { --x: var(--mid-x); --y: var(--mid-y); --w: var(--mid-w); --h: var(--mid-h); }
+  .map__ink--wide { display: none; }
+  .map__ink--mid { display: block; }
+  .map__box [data-doodle] { height: calc((var(--h) - 76) * var(--u)); margin-bottom: calc(5 * var(--u)); }
+  .map__name { font-size: calc(21 * var(--u)); }
+  .map__kind, .map__label, .map__band { font-size: calc(15 * var(--u)); }
+}
+@container (max-width: 560px) {
+  .map__stage { --u: calc(100cqw / 358); height: calc(814 * var(--u)); }
+  .map__spot, .map__label, .map__band { --x: var(--small-x); --y: var(--small-y); --w: var(--small-w); --h: var(--small-h); }
+  .map__ink--mid { display: none; }
+  .map__ink--small { display: block; }
+  .map__box [data-doodle] { height: calc((var(--h) - 66) * var(--u)); margin-bottom: calc(4 * var(--u)); }
+  .map__name { font-size: calc(18 * var(--u)); }
+  .map__kind, .map__label { font-size: calc(13.5 * var(--u)); }
+  .map__me .map__name { bottom: 34%; left: 100%; }
+  .map__ink path { stroke-width: 2.4; }
+  .map__band, .map__loop { display: none; }
+}
+
+/* Arrows draw themselves as the diagram scrolls into view. Each stroke runs twice, so the first
+   half of the dash length is already empty and the arrowheads land last. */
+@keyframes map-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes map-draw { from { stroke-dashoffset: 0.6; } to { stroke-dashoffset: 0; } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .map__ink path[pathLength] { stroke-dasharray: 1; animation: map-draw linear both; animation-timeline: --map; animation-range: entry 25% cover 48%; }
+    .map__label { animation: map-fade linear both; animation-timeline: --map; animation-range: entry 65% cover 46%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { .map__box [data-doodle], .map__spot .frame { transition: none; } }

@@ -1,0 +1,16 @@
+.ph-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.ph-grid a { display: block; }
+.ph-grid img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--dot); }
+@media (hover: hover) { .ph-grid a:hover img { outline: 3px solid var(--ink); outline-offset: 3px; } }
+.ph-view { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px 20px 24px; border: 0; box-sizing: border-box; background: var(--board); color: var(--ink); touch-action: pan-y; }
+.ph-view[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.ph-view img { min-height: 0; max-width: 100%; max-height: calc(100dvh - 116px); object-fit: contain; border-radius: 4px; user-select: none; }
+.ph-bar { display: flex; align-items: center; justify-content: center; gap: 12px; }
+.ph-bar > span { min-width: 92px; text-align: center; font-size: 16px; font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) {
+  .ph-grid { grid-template-columns: repeat(3, 1fr); gap: 5px; }
+  .ph-view { padding: 12px 8px 20px; }
+  .ph-bar { gap: 6px; }
+  .ph-bar .gr-btn { padding-inline: 12px; }
+  .ph-bar > span { min-width: 76px; font-size: 15px; }
+}

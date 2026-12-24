@@ -7,14 +7,14 @@ export const site = {
   email: "will@willfeldman.com",
   github: "https://github.com/willfeldman",
   linkedin: "https://www.linkedin.com/in/feldmanwill/",
-  resume: "https://drive.google.com/file/d/1WXwhLj-WMyd3fSoN8z3BPParTCEd4t2A/view",
+  resume: "/will-feldman-resume.pdf",
+  appStore: "https://apps.apple.com/us/developer/will-feldman/id1467432627",
   tagline: "A product person and builder at heart.",
   intro:
-    "I work at the intersection of product, design, and technology — from building at Settle to turning side-project ideas into something you can use.",
+    "I co-founded Settle to help sales teams win public sector deals. I also build apps on the side, and three are on the App Store.",
   description:
-    "Will Feldman is the co-founder of Settle and a former Senior Product Manager at Toast. Experience, projects, photos and how to get in touch.",
+    "Will Feldman co-founded Settle and was a Senior Product Manager at Toast. Will built In Reserve, Atlas and Supper, all on the App Store.",
   location: "San Francisco, CA",
-  memoji: "/src/will_emoji.png",
   portrait: "/src/profile.jpg",
 };
 
@@ -41,6 +41,8 @@ export type Experience = {
   stats?: Stat[];
   writeup: string[];
   documents?: { title: string; href: string }[];
+  press?: { outlet: string; date: string; title: string; quote: string; href: string };
+  receipt?: { item: string; price: string; note: string }[];
 };
 
 // Newest first. Titles and dates follow Will's LinkedIn profile.
@@ -53,21 +55,28 @@ export const experiences: Experience[] = [
     logo: "/src/settle_logo.png",
     url: "https://www.usesettle.com",
     linkedin: "https://www.linkedin.com/company/usesettle/",
-    summary: "Settle helps established SLED revenue teams identify and act on opportunities early.",
+    summary: "Settle helps public sector sales teams spot deals before the RFP goes public, choose which ones to pursue and win them.",
     positions: [
       {
         title: "Co-Founder",
         dates: "Oct. 2024 – Present",
         bullets: [
-          "Shipped the core product platform for RFP Projects, Search, and a knowledge Library using AI and vector search.",
-          "Helped secure several enterprise clients within the first year.",
-          "Drove product adoption through iterative user feedback loops and integrations.",
+          "Shipped the full platform, from early buying signals and RFP search to projects where AI drafts responses from a searchable knowledge library.",
+          "Signed several enterprise clients in the first year as one of four founders.",
+          "Talked with hundreds of sales and procurement professionals at conferences and in customer meetings to decide what to build.",
         ],
       },
     ],
+    stats: [
+      { value: "$5.4B", label: "Contract value pursued through Settle" },
+      { value: "2,000+", label: "Teams have used Settle" },
+      { value: "$5M+", label: "In contracts one customer, Crafty, won using Settle" },
+      { value: "3x", label: "Crafty’s RFP capacity, with submission time down 80%" },
+    ],
     writeup: [
-      "Settle helps established state, local and education (SLED) revenue teams identify and act on opportunities early, before an RFP is public and while there is still time to shape it.",
-      "As a co-founder, I lead product strategy, design, and growth across early customer deployments, working with a four-founder team on go-to-market, UX, and technical prioritization.",
+      "Long before a public sector RFP goes out, boards discuss what they need in public. Budget approvals and upcoming contract renewals are public, too. Most sales teams first hear about the deal when the RFP goes live. The median time to respond is 22 days.",
+      "Settle spots those signals and scores each one based on what the team sells. It suggests next steps while the team still has time to shape the deal. Once the RFP comes out, Settle uses the team’s own answers to draft a response. People review everything before it goes out.",
+      "Settle began as a class project at Northeastern. I’m a co-founder and lead product strategy, design and growth. To figure out what to build next, I’ve talked with hundreds of people who sell to or buy for the public sector at conferences and in customer meetings.",
     ],
   },
   {
@@ -78,7 +87,7 @@ export const experiences: Experience[] = [
     logo: "/src/toast_logo.jpeg",
     url: "https://pos.toasttab.com",
     linkedin: "https://www.linkedin.com/company/toast-inc/",
-    summary: "Grew from Web Strategist to Senior Product Manager, building the internal sales tools behind Toast's eCommerce business.",
+    summary: "Rose from Web Strategist to Senior Product Manager in just over three years, building the tools behind Toast’s online sales.",
     positions: [
       {
         title: "Senior Product Manager",
@@ -93,7 +102,7 @@ export const experiences: Experience[] = [
         summary: "Drove the strategy and execution of internal sales tools and digital signing experiences at scale.",
         bullets: [
           "Oversaw internal tooling and digital signing experiences, including Cart Builder, an internal upsell tool that has processed over 10k deals and driven $2.7M ARR.",
-          "Developed and launched Quote Builder from initial pilot to full-scale rollout, accelerating the sales cycle for over 1k new business deals.",
+          "Led Quote Builder from pilot through full rollout. It shortened the sales cycle for over 1k new business deals and was projected to generate $27M in ARR and save sales reps 7,000+ hours a month.",
         ],
       },
       {
@@ -102,7 +111,9 @@ export const experiences: Experience[] = [
         location: "Boston, MA",
         summary: "Led the eCommerce prospect flow to ensure a seamless online purchasing experience.",
         bullets: [
-          "Drove $120,000 ARR growth by introducing add-on terminal options and SaaS charges for eCommerce customers.",
+          "Won Toast’s company hackathon out of 64 teams with an AI version of Quote Builder that cut the time to generate a quote by over 70%.",
+          "Redesigned and launched the eCommerce experience, doubling purchase conversion and setting a new monthly record for deals.",
+          "Improved unit economics through a new checkout, sales automation, and add-on terminals and SaaS charges ($120,000 in ARR growth). Contributed to 4.7x ARR growth and nearly 5x more live locations.",
           "Managed the pilot and discovery of Quote Builder, aimed at automating quote creation for thousands of sales reps.",
         ],
       },
@@ -118,17 +129,27 @@ export const experiences: Experience[] = [
       },
     ],
     stats: [
-      { value: "$2.7M", label: "ARR driven by Cart Builder, the internal upsell tool" },
-      { value: "10k+", label: "Deals processed through Cart Builder" },
-      { value: "1k+", label: "New business deals quoted with Quote Builder" },
-      { value: "$120k", label: "ARR growth from add-on terminals and SaaS charges" },
+      { value: "$27M", label: "Projected ARR from Quote Builder" },
+      { value: "4.7x", label: "ARR growth I contributed to" },
+      { value: "1st", label: "Among 64 teams at Toast’s company hackathon" },
+      { value: "2x", label: "Purchase conversion after the eCommerce redesign" },
+    ],
+    // The tab on the Toast page. Each line is one thing that shipped.
+    receipt: [
+      { item: "Quote Builder", price: "$27M ARR", note: "Projected. I led the pilot and full rollout. Used for 1k+ new deals. Projected to save sales reps 7,000+ hours a month." },
+      { item: "Hackathon", price: "1st of 64", note: "Won with an AI version of Quote Builder that made building a quote take over 70% less time." },
+      { item: "Cart Builder", price: "$2.7M ARR", note: "Processed over 10k deals as an internal tool for upsells." },
+      { item: "eCommerce redesign", price: "2x", note: "Doubled purchase conversion and set a monthly record for deals." },
+      { item: "Unit economics", price: "4.7x ARR", note: "Contributed to 4.7x ARR growth and nearly 5x more live locations." },
+      { item: "Deal claiming form", price: "38 hrs/wk", note: "Replaced multiple spreadsheets with one form, saving each rep 30 minutes a day." },
+      { item: "Customer chatbot", price: "+8%", note: "Answered 45 common questions and helped more customers complete their contract tasks." },
     ],
     writeup: [
-      "In my roles at Toast, my contributions ranged from automating complex processes to leading AI-driven initiatives, continually transforming how the eCommerce team conducts business and interacts with customers.",
-      "A key achievement was the overhaul of the eCommerce reporting system. Addressing the challenges of manual tracking amidst a surge in deals, I led the development of an automated tracking and reporting system. Built on Salesforce, Google Apps Script, JavaScript, Zapier, and Salesforce Connector, it streamlines data management, significantly reduces errors, and scales to accommodate growing transaction volumes.",
-      "I also optimized the deal-claiming process for the Online Sales Team. Replacing a cumbersome, multi-spreadsheet system with a single, efficient form reduced the time each team member spends on administrative tasks by 30 minutes daily, saving the team almost 38 hours per week and improving the accuracy of deal assignments.",
-      "I also developed a customer chatbot that increased the customer contract task completion rate by 8%. Capable of handling 45 common queries and integrated with an automated follow-up system, it engages 11% of eCommerce customers.",
-      "AI-driven projects were a highlight of my time there, including a customer-centric prototype for our company-wide hackathon that received recognition and potential prioritization.",
+      "I started at Toast as a Web Strategist. Just over three years later, I left as a Senior Product Manager. I spent most of that time building tools that helped reps put together quotes, sell add-ons, and sign up restaurants faster.",
+      "My biggest project was Quote Builder. I led it from the first pilot through full rollout. It was projected to generate $27M in ARR and save sales reps more than 7,000 hours a month. An AI version cut the time to build a quote by over 70% and took first place among 64 teams at our company hackathon.",
+      "Purchase conversion doubled with the eCommerce redesign I launched. That work, along with add-on terminals, SaaS charges, and sales automation, contributed to 4.7x ARR growth and nearly 5x more live locations.",
+      "As deal volume grew, the team couldn’t keep up by tracking deals manually. I led the effort to automate reporting with Salesforce, Google Apps Script, JavaScript, and Zapier. The new system reduced errors and kept pace as volume grew.",
+      "One of my smaller projects saved the Online Sales Team almost 38 hours a week. I replaced the spreadsheets reps used to claim deals with a single form. I also built a customer chatbot that answered 45 common questions and increased contract task completion by 8%.",
     ],
   },
   {
@@ -145,8 +166,8 @@ export const experiences: Experience[] = [
         title: "Product Manager Co-op",
         dates: "Jan. 2022 – July 2022",
         bullets: [
-          "Led a web performance-focused 4-person scrum team that improved client performance by an average of 80.2%.",
-          "Directed a $60,000 purchasing decision for software that speeds up the process of making internal tooling.",
+          "Led a 4-person web performance scrum team that cut Total Blocking Time 54% on large search pages (7.1s to 3.3s).",
+          "Directed a $60,000 purchasing decision for software that speeds up building internal tools.",
         ],
       },
     ],
@@ -154,7 +175,7 @@ export const experiences: Experience[] = [
       "Blueport Commerce builds eCommerce platforms for large furniture retailers, where online orders are high value and the experience has to work across every channel.",
       "I explored and recommended headless content management systems with drag-and-drop page building, so clients without technical expertise could build custom pages from Angular components. I also focused on internal tooling, such as a tool for editing menu nodes in Hub, our custom-built client system. That project ended with a purchase of Retool to speed up our development processes.",
       "I conducted Core Web Vitals tests on our clients’ product display and listing pages, analyzing scripts to identify and address performance issues, and helped decide on an automated testing service for continuous speed monitoring.",
-      "A notable achievement was managing a 4-person scrum team that significantly improved Total Blocking Time on search pages with many results. For a page with 95 results, TBT dropped 74.5%, from 7.118s to 3.256s, by dividing the single search call into two separate calls and delaying one of them.",
+      "I managed a 4-person scrum team that cut Total Blocking Time on search pages with lots of results. We split one search call into two and delayed the second. On a page with 95 results, TBT fell 54%, from 7.118s to 3.256s.",
       "I continued at Blueport as an Associate Product Manager the summer following the co-op.",
     ],
     documents: [
@@ -218,9 +239,15 @@ export const experiences: Experience[] = [
     range: "Aug. 2019 – Aug. 2020",
     location: "Columbus, OH",
     logo: "/src/pcp_logo.jpeg",
-    url: "https://www.pausecircleplay.com/",
     linkedin: "https://www.linkedin.com/company/pausecircleplay/",
     summary: "A lifestyle and streetwear clothing brand Will started in high school.",
+    press: {
+      outlet: "10TV",
+      date: "Oct. 17, 2019",
+      title: "Central Ohio high school student starts business as way to spread message",
+      quote: "I want people to know what they’re buying.",
+      href: "https://www.10tv.com/article/news/local/central-ohio-high-school-student-starts-business-way-spread-message-2019-oct/530-6502c3a3-bc81-4857-bc32-58332a9191ae",
+    },
     positions: [
       {
         title: "Founder",
@@ -234,7 +261,7 @@ export const experiences: Experience[] = [
     writeup: [
       "pausecircleplay began with a $30 investment in screen printing materials, and I taught myself the process from videos online. The name was the philosophy: pause to take a deep breath, circle to reflect, and play to live your best life.",
       "Friends helped with the first photo shoots, and the brand spread through my high school by word of mouth. I reinvested the profits in a vinyl cutting machine to add sweatshirts and crewnecks, and handled the screen printing, website, and photography myself.",
-      "A feature on a nightly special from Columbus’ local news station brought orders from across the country, and sales reached $7,000. 10% of all proceeds were donated to charities. When I left for college, I made the tough decision to end the brand rather than give up making each piece by hand.",
+      "A feature on a nightly special from Columbus’ local news station, 10TV, brought orders from across the country, and sales reached $7,000. 10% of all proceeds were donated to charities. When I left for college, I made the tough decision to end the brand rather than give up making each piece by hand.",
     ],
   },
   {
@@ -295,59 +322,151 @@ export type Project = {
   description: string;
   image: string;
   alt: string;
-  href: string;
+  // The project's page on this site, or an outside link. Missing when there is nothing left to open.
+  href?: string;
   // Projects with their own page on this site.
   page?: boolean;
+  icon?: string;
+  links?: { label: string; href: string }[];
+  facts?: { label: string; value: string }[];
+  // For search engines and assistants: what kind of software this is.
+  app?: { os: string; category: string; free: boolean; released: string };
   writeup?: string[];
 };
 
 // Newest first. preGpt: made before ChatGPT launched on Nov. 30, 2022.
 export const projects: Project[] = [
   {
-    slug: "mindprint",
-    title: "MINDPRINT",
-    made: "Oct. 2026",
-    tags: ["Artificial Intelligence", "Markdown", "Open source"],
-    description:
-      "A proposed open standard for carrying a person's perspective into AI: one reviewed MINDPRINT.md file describing how they decide, communicate, and review work.",
-    image: "/img/projects/mindprint-cover.jpg",
-    alt: "MINDPRINT cover: Your judgment, in a file. MINDPRINT.md, a proposed open standard for human perspective",
-    href: "https://mindprint.feldman.chatgpt.site",
+    slug: "dock-folders",
+    title: "Dock Folders",
+    made: "Dec. 2026",
+    page: true,
+    icon: "/play/icons/dock-folders.webp",
+    tags: ["SwiftUI", "macOS", "Open source"],
+    description: "iOS-style folders for the Mac Dock. A glass tile springs open to show a grid of apps, complete with jiggle mode.",
+    image: "/img/projects/dock-folders.jpg",
+    alt: "A folder called Everyday open on a Mac, showing nine apps in a glass 3 by 3 grid",
+    href: "/projects/dock-folders",
+    links: [{ label: "Get it on GitHub", href: "https://github.com/willfeldman/DockFolders" }],
+    facts: [
+      { label: "Platform", value: "macOS 27, Apple silicon" },
+      { label: "Price", value: "Free and open source (MIT)" },
+      { label: "Size", value: "About 2,100 lines of Swift" },
+      { label: "Install", value: "One line in Terminal" },
+    ],
+    app: { os: "macOS 27 or later", category: "UtilitiesApplication", free: true, released: "2026-12-18" },
     writeup: [
-      "MCP connects tools and Agent Skills package capabilities. MINDPRINT carries perspective: a plain Markdown file describing how a person decides, communicates and reviews work, created with AI from examples they choose to share or a guided interview.",
-      "The author reviews the patterns and removes private details before sharing the file. A coworker can then ask their own AI to review a plan through that perspective. The file gives the AI a lens; it does not speak for its author.",
-      "The repository publishes a v0.1 draft specification, a builder skill, a privacy review, reference tools and synthetic examples under the MIT license.",
+      "The iPhone got folders in 2010. The Mac’s been waiting ever since. Dock Folders adds a glass tile to your Dock that opens into a grid of apps, just like a folder on iOS.",
+      "Press and hold an app to get everything jiggling. Then drag apps to rearrange them or remove one from the folder. Click the folder’s name to change it. More than nine apps spill onto extra pages. You can do it all from the keyboard.",
+      "There’s nothing to set up. The app has no menu bar icon or login item. It’s about 2,100 lines of Swift and 130 lines of Objective-C.",
+    ],
+  },
+  {
+    slug: "in-reserve",
+    title: "In Reserve",
+    made: "Dec. 2026",
+    page: true,
+    icon: "/play/icons/in-reserve.webp",
+    tags: ["SwiftUI", "Metal", "iOS"],
+    description: "An iPhone workout tracker that logs every lift, with 3D demos of 588 exercises you can rotate, pause and zoom in on.",
+    image: "/img/projects/in-reserve.jpg",
+    alt: "In Reserve: See every angle. A 3D figure does a dumbbell bench press on an iPhone, with the chest highlighted",
+    href: "/projects/in-reserve",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/in-reserve-workout-tracker/id6742689755" },
+      { label: "Website", href: "https://inreserve.willfeldman.com" },
+      { label: "3D viewer on GitHub", href: "https://github.com/willfeldman/in-reserve-3d" },
+    ],
+    facts: [
+      { label: "Platform", value: "iPhone" },
+      { label: "Price", value: "Free, with an optional Plus plan" },
+      { label: "Exercises", value: "588, all in 3D and offline" },
+      { label: "Account", value: "None needed" },
+    ],
+    app: { os: "iOS", category: "HealthApplication", free: true, released: "2026-12-15" },
+    writeup: [
+      "In Reserve shows you how an exercise went the last time you did it. Right where you log your next set, you can see how much weight you used that day and how many reps you had left.",
+      "You can explore all 588 exercises in 3D, even offline. Pause a demo midway through a rep, then rotate it or zoom in for a closer look. Start with a blank workout or plan your week ahead. You can log weight, reps, timed holds and reps in reserve.",
+      "Your full workout history and personal records are free. You don’t need an account. I also made the 3D viewer open source. It’s written in SwiftUI and Metal with no package dependencies.",
+    ],
+  },
+  {
+    slug: "atlas",
+    title: "Atlas",
+    made: "Nov. 2026",
+    page: true,
+    icon: "/play/icons/atlas.webp",
+    tags: ["SwiftUI", "iOS"],
+    description:
+      "A playful geography app for iPhone and iPad that teaches flags, capitals, and where every country is on the map.",
+    image: "/img/projects/atlas-social.jpg",
+    alt: "Atlas website: Big world. Little habit. Trunk, a suitcase mascot, sits on a globe beside a Next stop: Japan card",
+    href: "/projects/atlas",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/atlas-learn-the-world/id6828123986" },
+      { label: "Website", href: "https://atlas.willfeldman.com" },
+    ],
+    facts: [
+      { label: "Platform", value: "iPhone and iPad" },
+      { label: "Countries", value: "195" },
+      { label: "Mascot", value: "Trunk, a suitcase" },
+      { label: "Ads and accounts", value: "None" },
+    ],
+    app: { os: "iOS, iPadOS", category: "EducationalApplication", free: true, released: "2026-11-24" },
+    writeup: [
+      "Atlas teaches countries through three connected clues: the flag, the capital and the location on a world map. Each region is a unit on a world tour that ends with a passport stamp, and Trunk, a suitcase mascot, cheers along the way.",
+      "Missed answers come back in spaced review, questions get harder with look-alike flags and nearby capitals, and every country and capital is read aloud with recorded voices. Progress syncs through iCloud, with a guest mode so someone else can practice on your phone.",
+    ],
+  },
+  {
+    slug: "needledrop",
+    title: "Needledrop",
+    made: "Nov. 2026",
+    page: true,
+    icon: "/play/icons/needledrop.webp",
+    tags: ["SwiftUI", "iOS", "watchOS"],
+    description: "A record player for Spotify, made for the folding iPhone Duo. Drop the needle on any song, or turn the record by hand.",
+    image: "/img/projects/needledrop.jpg",
+    alt: "Needledrop open on an iPhone Duo: the track list for Low Tide on the left page and a record on the turntable on the right",
+    href: "/projects/needledrop",
+    facts: [
+      { label: "Made for", value: "iPhone Duo and Apple Watch" },
+      { label: "Plays", value: "Your Spotify, with Premium" },
+      { label: "Deck sounds", value: "Made in code, no audio files" },
+      { label: "Status", value: "A personal build, not on the App Store" },
+    ],
+    writeup: [
+      "Needledrop puts your Spotify albums in a crate and plays them on a turntable. Drag the tonearm onto the record and the song under the needle starts. Pull it off and the music pauses. One full turn of the record by hand moves 12 seconds.",
+      "The thump of the needle, the crackle and the lift are all generated in code, and they mix with Spotify instead of stopping it.",
+      "It keeps going outside the app, too. There are widgets, a Live Activity with the record in the Dynamic Island, and an Apple Watch app that shows it spinning.",
     ],
   },
   {
     slug: "supper",
     title: "Supper",
     made: "Sept. 2026",
-    portrait: false,
+    page: true,
+    icon: "/play/icons/supper.webp",
     tags: ["SwiftUI", "iOS", "Artificial Intelligence"],
     description:
       "A cooking companion for iPhone that turns grocery receipts into a pantry, and what you already have into something good to cook.",
     image: "/img/projects/supper-social.jpg",
     alt: "Supper on iPhone suggesting lemon and spinach orzo, then asking whether you have parmesan",
-    href: "https://meetsupper.com",
+    href: "/projects/supper",
+    links: [
+      { label: "App Store", href: "https://apps.apple.com/us/app/supper-pantry-recipes/id6810555381" },
+      { label: "Website", href: "https://meetsupper.com" },
+    ],
+    facts: [
+      { label: "Platform", value: "iPhone" },
+      { label: "Starts with", value: "Three recipes, no account" },
+      { label: "Pantry", value: "Synced privately with iCloud" },
+      { label: "AI", value: "Your choice, or off" },
+    ],
+    app: { os: "iOS", category: "LifestyleApplication", free: true, released: "2026-09-17" },
     writeup: [
       "Supper scans grocery receipts into a pantry, suggests recipes from what is already in the kitchen, and answers follow-up questions while you cook, with a Live Activity for the recipe in progress.",
-      "It is a native SwiftUI app with private iCloud sync, a Vercel API that verifies App Store purchases and tracks usage allowances, and AI features that only run after explicit consent. It is available on the App Store.",
-    ],
-  },
-  {
-    slug: "atlas",
-    title: "Atlas",
-    made: "Aug. 2026",
-    tags: ["SwiftUI", "iOS", "macOS"],
-    description:
-      "A playful geography app for iPhone, iPad, and Mac that teaches flags, capitals, and where every country is on the map.",
-    image: "/img/projects/atlas-social.jpg",
-    alt: "Atlas website: Big world. Little habit. Trunk, a suitcase mascot, sits on a globe beside a Next stop: Japan card",
-    href: "https://atlas.willfeldman.com",
-    writeup: [
-      "Atlas teaches countries through three connected clues: the flag, the capital and the location on a world map. Each region is a unit on a world tour that ends with a passport stamp, and Trunk, a suitcase mascot, cheers along the way.",
-      "Missed answers come back in spaced review, questions get harder with look-alike flags and nearby capitals, and every country and capital is read aloud with recorded voices. Progress syncs through iCloud, with a guest mode so someone else can practice on your phone.",
+      "I built Supper in SwiftUI, with private iCloud sync. Version 1.1 (December 2026) is free. You can leave AI off, run Apple Intelligence on a supported phone, or use an OpenAI model with your own API key. If Apple Intelligence is unavailable, Supper never switches to OpenAI on its own.",
     ],
   },
   {
@@ -372,14 +491,21 @@ export const projects: Project[] = [
     portrait: true,
     page: true,
     tags: ["iOS", "Xcode", "Personal project"],
-    description: "A streamlined, intuitive class and assignment tracking app.",
+    icon: "/img/projects/classmate-icon.png",
+    description: "Keep track of college classes and assignments on your iPhone without clutter or paywalls.",
     image: "/img/projects/classmate-phone-1.png",
     alt: "Classmate Home screen with the next class and upcoming assignments",
     href: "/projects/classmate",
+    links: [{ label: "Watch the demo", href: "https://drive.google.com/file/d/1b05NkqELtTbR-YZE8eeH2Ap7Cl-CHLhb/view?usp=sharing" }],
+    facts: [
+      { label: "Platform", value: "iPhone" },
+      { label: "Built with", value: "Xcode" },
+      { label: "Type", value: "Personal project" },
+    ],
     writeup: [
-      "Classmate is an iOS app designed to simplify academic organization for college students. Recognizing the clutter and complexity that often accompanies existing assignment-tracking apps, Classmate distills the process into a more approachable, user-friendly interface, free from the constraints of paywalls that limit functionality.",
-      "This app is the culmination of four years of meticulous refinement of a personal workflow system, to manage assignments and class schedules effectively. The app’s development journey began with a rapid prototype, assembled in just a few weeks, which has since evolved through continuous development and optimization.",
-      "The result is an efficient, adaptive tool that enhances students’ ability to stay on top of their academic lives with ease. Whether it’s managing upcoming assignments or organizing class schedules, Classmate offers a tailored experience, forged from real student life.",
+      "Over four years of college, I fine-tuned my own way of tracking classes and assignments. The apps I tried were either cluttered or charged for the parts I needed, so I built an app around my system.",
+      "Open Classmate and you’ll see your next class and what’s due soon. Each assignment has a due date and a status. Classes are grouped by day so you can scan the week at a glance.",
+      "I built the first prototype in a few weeks and kept refining it as I used it.",
     ],
   },
   {
@@ -423,7 +549,7 @@ export const projects: Project[] = [
     tags: ["React", "Personal project"],
     description: "A curated list of the best Chrome URL commands, built in React.",
     image: "/img/projects/chrome.jpg",
-    alt: "Chrome Commands homepage: a grid of coloured tiles linking to chrome:// pages",
+    alt: "Chrome Commands homepage: a grid of colored tiles linking to chrome:// pages",
     href: "https://github.com/willfeldman/Chrome-Commands",
   },
   {
@@ -479,15 +605,14 @@ export const projects: Project[] = [
     preGpt: true,
     portrait: true,
     tags: ["Xcode", "iOS", "Personal project"],
-    description: "Send friends succulent stickers, available on the Apple App Store.",
+    description: "I drew succulent stickers by hand for iMessage. My first App Store app, now retired.",
     image: "/img/projects/succulent.jpg",
     alt: "iMessage chat using hand-drawn succulent stickers, with the sticker drawer open",
-    href: "https://apps.apple.com/us/app/succulent-emojis/id1400046038",
   },
 ];
 
-// Tag colour by kind: blue = language or framework, amber = kind of project, green = tool or platform.
-const languageTags = ["React", "JavaScript", "Java", "PHP", "SQL", "Python", "SwiftUI", "Markdown"];
+// Tag color by kind: blue = language or framework, amber = kind of project, green = tool or platform.
+const languageTags = ["React", "JavaScript", "Java", "PHP", "SQL", "Python", "SwiftUI", "Metal", "Markdown"];
 const kindTags = ["Personal project", "Class project", "Hackathon", "Open source"];
 export function tagClass(tag: string) {
   if (languageTags.includes(tag)) return "gr-badge--info";

@@ -1,6 +1,6 @@
 # willfeldman.com
 
-Will Feldman's personal site: experience, projects, photos and an "Ask about Will" chat. Built with Next.js on Vercel and styled with the Graphite design system.
+Will Feldman's personal site: work, projects, photos and an "Ask about Will" chat, drawn on one big whiteboard. Built with Next.js on Vercel.
 
 ## Development
 
@@ -14,11 +14,44 @@ The Ask about Will panel needs AI Gateway credentials. On Vercel they come from 
 
 ## How it's put together
 
-- `content/site.ts` holds every fact on the site: roles and dates, projects, education, organizations, awards and photos. `content/pages.ts` holds the Contact and Privacy copy.
-- `app/` has one folder per page. Pages are pre-rendered HTML; the home page re-checks AI credit every few minutes.
-- `app/styles/` has the Graphite tokens (light and dark, following the visitor's system setting), Graphite's component CSS, the motion rules and the site's own layout styles.
+**Content**
+
+- `content/site.ts` holds every fact on the site: roles and dates, projects, education, organizations, awards and photos.
+- `content/stories/` has the longer story of each job and project, one file per page.
+- `content/faq.ts` has the short questions and answers on the About page. `content/pages.ts` has the Contact and Privacy copy.
+
+**Pages**
+
+- `app/(site)/` is the site: one folder per page, each with its own layout and drawing. Pages are pre-rendered HTML. `[...missing]` sends every unknown address to the 404 page.
+
+**The whiteboard**
+
+- `components/World.tsx` wraps each page and names its part of the board. `app/styles/worlds.css` gives that part its colors and pen.
+- `components/worlds/` has the playable scene for each page, with its styles beside it. `components/pieces.tsx` has the parts pages share: titles, facts, roles, links and the next and previous buttons.
+- `lib/rough.ts` draws hand-drawn lines, shapes and hatching as SVG paths. The same seed always gives the same drawing, so finished drawings ship as plain SVG. `components/ink/` wraps it in React components (`Rough.tsx`) and keeps the drawings used across the site (`doodles.tsx`).
+- `components/Board.tsx` is the marker tray: visitors can draw, erase and leave sticky notes on any page. It is saved in their own browser with `localStorage` and never sent anywhere.
+- `components/PanNav.tsx` and `lib/places.ts` place every page on the board, so moving between pages pans the camera the right way.
+- `lib/use-drag.ts` handles dragging and throwing, and `lib/sound.ts` makes the sounds. Sounds only play after a press.
+- `app/styles/` has the tokens (`tokens.css`, `board.css`), the component styles (`graphite.css`), motion (`motion.css`) and page layout (`site.css`). Colors follow the visitor's light or dark setting.
+
+**Search engines and AI assistants**
+
+- `lib/pages.ts` has the title, description and link preview for every page. Use `pageMeta("/about")`, `workMeta(slug)` or `projectMeta(slug)`.
+- `lib/structured-data.tsx` writes the JSON-LD, one graph joined by `@id`. The layout prints Will, the website and Settle, and each page adds its own block (`<HomeLd>`, `<WorkLd slug>`, `<ProjectLd slug>`, `<AboutLd>` and so on).
 - `lib/markdown.ts` writes a Markdown copy of every page from the same content. Agents get it by sending `Accept: text/markdown` (handled in `proxy.ts`) or by adding `.md` to a path. `/llms.txt` and `/llms-full.txt` come from the same place.
-- `app/api/ask/route.ts` answers typed questions with `google/gemini-2.5-flash-lite` through the Vercel AI Gateway (covered by its free monthly credits, which don't cover Claude), falling back to GPT-5 nano and DeepSeek V4 Flash, using the site's Markdown as its only source. The three suggested questions are answered in the browser from `lib/ask-answers.ts` and cost nothing.
+- `app/robots.ts` welcomes AI crawlers by name, and `app/sitemap.ts` lists every page.
+
+**Ask about Will**
+
+- `app/api/ask/route.ts` answers typed questions with `google/gemini-2.5-flash-lite` through the Vercel AI Gateway (covered by its free monthly credits, which don't cover Claude), falling back to GPT-5 nano and DeepSeek V4 Flash. Its only source is a shorter version of the site's Markdown. The suggested questions are answered in the browser from `lib/ask-answers.ts` and cost nothing.
+
+## Adding a page
+
+1. Put the facts in `content/site.ts`. For a project, set `page: true`.
+2. Add its title and description to `lib/pages.ts`, and its story to `content/stories/`.
+3. Add the page under `app/(site)/`, its colors to `worlds.css` and its scene to `components/worlds/`.
+
+The sitemap, Markdown copy, llms.txt and board position follow from the content.
 
 ## Ask about Will limits
 

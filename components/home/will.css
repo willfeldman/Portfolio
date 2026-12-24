@@ -1,0 +1,30 @@
+/* Will's photo on the board. --lx and --ly say where the pointer is, -1 to 1, and the hatched
+   shadow falls away from it. */
+.will { position: relative; display: block; width: 100%; aspect-ratio: 1000 / 957; }
+.will__view { position: absolute; inset: 0; display: block; clip-path: inset(-20% -20% 0 -20%); }
+.will__pop { position: absolute; inset: 0; display: block; }
+.will img { position: relative; display: block; width: 100%; height: 100%; user-select: none; -webkit-user-drag: none; }
+.will__back, .will__line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.will__shade { transform: translate(calc(24px - var(--lx, 0) * 26px), calc(14px - var(--ly, 0) * 12px)); }
+.will__paper { fill: #fff; }
+.will__line path { stroke: var(--ink); stroke-width: 9; }
+.will__line path + path { stroke-width: 4; }
+.will__line .will__hit { stroke: none; }
+/* The line to stand on, for when there is nothing below. */
+.will__base { display: none; position: absolute; inset: auto 0 -7px; width: 100%; height: 14px; overflow: visible; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.will__base path { vector-effect: non-scaling-stroke; }
+
+.will-badge { display: block; overflow: visible; }
+.will-badge__ring { fill: none; stroke: var(--ink); stroke-width: 4; stroke-linecap: round; }
+
+/* Pokes: Will ducks behind the ledge, laughs, or hides altogether. */
+[data-react="duck"] .will__pop { animation: will-duck 0.7s cubic-bezier(0.3, 1.5, 0.5, 1); }
+[data-react="laugh"] .will__pop { animation: will-laugh 0.14s ease-in-out 8 alternate; }
+[data-react="hop"] .will__pop { animation: will-hop 0.9s var(--ease-arrive); }
+[data-react="hide"] .will__pop { animation: will-hide 1.3s cubic-bezier(0.3, 1.25, 0.5, 1); }
+@keyframes will-duck { 30% { translate: 0 22%; } }
+@keyframes will-laugh { from { translate: -0.7% 0.4%; } to { translate: 0.7% 1.8%; } }
+@keyframes will-hop { 15%, 45%, 75% { translate: 0 7%; } 30%, 60%, 90% { translate: 0 0; } }
+@keyframes will-hide { 25%, 50% { translate: 0 104%; } }
+
+@media (prefers-reduced-motion: reduce) { .will__pop { animation: none !important; } }

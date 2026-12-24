@@ -1,0 +1,36 @@
+/* The road, the car and the signs beside it, on the Work page and the home page. Whatever holds the
+   road sets --road, its width. */
+.road { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.road path { fill: none; vector-effect: non-scaling-stroke; }
+.road__edge { stroke: var(--ink); stroke-width: calc(var(--road) + 7px); }
+.road__top { stroke: light-dark(#4b5159, #363c43); stroke-width: var(--road); }
+.road__line { stroke: var(--note); stroke-width: 4px; stroke-dasharray: 22 18; stroke-linecap: round; }
+.road--thin { display: none; }
+.city-sign { margin: 0; display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; padding: 7px 16px; border-radius: 10px; background: light-dark(#1f7a37, #1f6b34); color: #ffffff; box-shadow: inset 0 0 0 2px #ffffff, 0 0 0 2.5px var(--ink); rotate: -1.2deg; font-size: 16px; line-height: 24px; }
+.signs { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 40px 14px; padding-bottom: 30px; }
+.signs > div { position: relative; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; padding: 14px 16px; background: var(--note); color: #1e1e1e; border-radius: 8px; rotate: -1.5deg; }
+.signs > div:nth-child(even) { rotate: 1.8deg; }
+.signs > div::before { content: ""; position: absolute; z-index: -2; left: calc(50% - 4px); top: 100%; width: 8px; height: 30px; background: var(--ink); }
+.signs dt { font-size: 14px; line-height: 19px; }
+.signs dd { margin: 0; font-family: var(--pen); font-weight: 700; font-size: 32px; line-height: 1; white-space: nowrap; }
+.car { position: absolute; z-index: 5; left: 0; top: 0; width: 0; height: 0; transform: translate(50cqw, 60px); }
+.road-trip { position: relative; container-type: inline-size; }
+.car__body { position: absolute; left: calc(var(--road) * -0.36); top: calc(var(--road) * -0.6); width: calc(var(--road) * 0.72); padding: 0; border: 0; background: none; cursor: pointer; rotate: var(--turn, 0deg); }
+.car__body::before { content: ""; position: absolute; inset: -6px -12px; }
+.car__puff { position: absolute; left: 30%; top: 100%; width: 11px; height: 11px; border: 2px solid var(--ink); border-radius: 50%; background: var(--gray-fill); opacity: 0; }
+.car__puff + .car__puff { left: 52%; animation-delay: 0.2s !important; }
+.is-driving .car__puff { animation: puff 0.45s ease-out infinite; }
+@keyframes puff { from { opacity: 0.9; scale: 0.5; translate: 0 0; } to { opacity: 0; scale: 1.7; translate: 4px 26px; } }
+.car__hint { position: absolute; left: calc(var(--road) * 0.7); top: -12px; width: max-content; padding: 2px 10px; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--wonk-sm); color: var(--ink); font-size: 15px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.is-parked .car__hint, .car__body:hover + .car__hint, .car__body:focus-visible + .car__hint { opacity: 1; }
+.car__say { position: absolute; left: calc(var(--road) * 0.7); bottom: 10px; width: 238px; margin: 0; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 18px 16px 18px 3px; font-size: 16px; line-height: 23px; animation: m-drop 0.35s var(--ease-arrive); }
+.car__say.is-left { left: auto; right: calc(var(--road) * 0.7); border-radius: 16px 18px 3px 18px; }
+
+@media (max-width: 899px) {
+  .road-trip { padding-left: 56px; }
+  .road--wide { display: none; }
+  .road--thin { display: block; width: 36px; left: -52px; }
+  .car { transform: translate(22px, 60px); }
+  .signs { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 40px 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .is-driving .car__puff, .car__say { animation: none; } }

@@ -1,187 +1,225 @@
-import { awards, education, experiences, organizations, photoCount, projects, site } from "@/content/site";
+import { faq } from "@/content/faq";
 import { contactCopy, privacyCopy } from "@/content/pages";
+import { awards, education, experiences, organizations, photoCount, projects, site, type Experience, type Project } from "@/content/site";
+import { stories } from "@/content/stories";
+import { pageInfo, pagePaths } from "./pages";
 
 // Markdown twins of every page, served for Accept: text/markdown and at <path>.md.
 // They carry the same facts as the HTML, from the same content files.
 
-const url = (path: string) => `${site.url}${path === "/" ? "" : path}`;
-const link = (label: string, href: string) => `[${label}](${href.startsWith("/") ? url(href) : href})`;
+const url = (href: string) => (href.startsWith("/") ? `${site.url}${href === "/" ? "" : href}` : href);
+const link = (label: string, href: string) => `[${label}](${url(href)})`;
+const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
+const doc = (...blocks: (string | false | null | undefined)[]) => blocks.filter(Boolean).join("\n\n");
+const day = (iso: string) => new Date(iso).toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+const voice = "Will writes in the first person, so “I” on these pages means Will Feldman.";
+const stats = (e: Experience) => e.stats && list(e.stats.map((s) => `**${s.value}**: ${s.label}`));
 
 function home() {
-  const [settle, toast] = experiences;
-  return [
+  const [settle, toast, ...earlier] = experiences;
+  const apps = projects.filter((p) => p.app);
+  const others = projects.filter((p) => p.page && !p.app);
+  return doc(
     `# ${site.name}`,
-    `> ${site.tagline} ${site.intro}`,
-    `## Now`,
-    `- ${settle.positions[0].title}, ${link(settle.company, settle.url!)} (${settle.range}). ${settle.summary}`,
-    `- Previously ${toast.positions[0].title} at ${toast.company} (${toast.range}).`,
-    `## Where I’ve been building`,
-    ...experiences.slice(0, 3).map((e) => `- ${link(e.company, `/work/${e.slug}`)}: ${e.positions[0].title}, ${e.range}`),
-    `## A few things I’ve made`,
-    ...projects.slice(0, 3).map((p) => `- ${link(p.title, p.href)} (${p.made}): ${p.description}`),
-    `## Pages`,
-    `- ${link("Work", "/work")}: every role, with dates`,
-    `- ${link("Projects", "/projects")}: ${projects.length} projects, dated`,
-    `- ${link("About", "/about")}: bio, education, organizations and awards`,
-    `- ${link("Photos", "/photos")}: ${photoCount} photos`,
-    `- ${link("Contact", "/contact")}: email and links`,
-  ].join("\n\n");
+    `> ${site.description}`,
+    `${site.tagline} ${site.intro}`,
+    `## Now: ${settle.positions[0].title} of ${settle.company}`,
+    `${settle.range} · ${settle.location}. ${settle.summary}`,
+    stats(settle),
+    `More: ${link(`${settle.company} on this site`, `/work/${settle.slug}`)} · ${link("usesettle.com", settle.url!)}`,
+    `## Before that: ${toast.positions[0].title} at ${toast.company}`,
+    `${toast.range} · ${toast.location}. ${toast.summary}`,
+    stats(toast),
+    `More: ${link(`${toast.company} on this site`, `/work/${toast.slug}`)}`,
+    `## Apps`,
+    list(apps.map((p) => `**${link(p.title, `/projects/${p.slug}`)}** (${p.made}): ${p.description} Links: ${p.links!.map((l) => link(l.label, l.href)).join(", ")}.`)),
+    `## More projects`,
+    list([...others.map((p) => `${link(p.title, `/projects/${p.slug}`)} (${p.made}): ${p.description}`), link(`All ${projects.length} projects`, "/projects")]),
+    `## Earlier work`,
+    list(earlier.map((e) => `${link(e.company, `/work/${e.slug}`)}: ${e.positions[0].title}, ${e.range}`)),
+    `## More pages`,
+    list([
+      `${link("About", "/about")}: education, organizations, awards, and answers to common questions`,
+      `${link("Photos", "/photos")}: ${photoCount} photos`,
+      `${link("Contact", "/contact")}: ${site.email}`,
+    ]),
+  );
 }
 
-function experienceBlock(e: (typeof experiences)[number], depth = 2) {
-  const h = "#".repeat(depth);
-  const lines = [`${h} ${e.company}`, `${e.range} · ${e.location}`, e.summary];
-  for (const p of e.positions) {
-    lines.push(`${h}# ${p.title}`, [p.dates, p.location].filter(Boolean).join(" · "));
-    if (p.summary) lines.push(p.summary);
-    if (p.bullets.length) lines.push(p.bullets.map((b) => `- ${b}`).join("\n"));
-  }
-  return lines.join("\n\n");
+const roles = (e: Experience, h: string) =>
+  e.positions.map((p) => doc(`${h} ${p.title}`, [p.dates, p.location].filter(Boolean).join(" · "), p.summary, p.bullets.length > 0 && list(p.bullets)));
+
+function longerStory(slug: string, brief: boolean) {
+  const chapters = stories[slug] ?? [];
+  return (
+    chapters.length > 0 &&
+    doc(
+      `## The longer story`,
+      ...chapters.map((c) =>
+        brief
+          ? doc(`### ${c.title}`, c.text[0])
+          : doc(
+              `### ${c.title}`,
+              ...c.text,
+              c.points && list(c.points),
+              ...(c.figures ?? []).map((f) => `![${f.alt}](${url(f.src)})${f.caption ? `\n\n${f.caption}` : ""}`),
+            ),
+      ),
+    )
+  );
 }
 
-function work() {
-  return [
+function workIndex(brief: boolean) {
+  return doc(
     `# Experience`,
     `> Product, technology, and the people who bring them together. Roles and dates for ${site.name}, newest first.`,
-    `Resume: ${site.resume}`,
-    ...experiences.map((e) => experienceBlock(e) + `\n\nMore: ${url(`/work/${e.slug}`)}`),
-  ].join("\n\n");
-}
-
-function workDetail(slug: string) {
-  const e = experiences.find((x) => x.slug === slug);
-  if (!e) return null;
-  const lines = [`# ${e.company}`, `> ${e.summary}`, `${e.range} · ${e.location}`];
-  if (e.stats) lines.push(`## Highlights`, e.stats.map((s) => `- ${s.value}: ${s.label}`).join("\n"));
-  lines.push(`## What I worked on`, ...e.writeup);
-  lines.push(`## Roles`);
-  for (const p of e.positions) {
-    lines.push(`### ${p.title}`, [p.dates, p.location].filter(Boolean).join(" · "));
-    if (p.summary) lines.push(p.summary);
-    if (p.bullets.length) lines.push(p.bullets.map((b) => `- ${b}`).join("\n"));
-  }
-  if (e.documents) lines.push(`## Documents`, e.documents.map((d) => `- ${link(d.title, d.href)}`).join("\n"));
-  const links = [e.url && link("Website", e.url), e.linkedin && link("LinkedIn", e.linkedin)].filter(Boolean);
-  if (links.length) lines.push(`## Links`, links.map((l) => `- ${l}`).join("\n"));
-  lines.push(`Back to ${link("all experience", "/work")}.`);
-  return lines.join("\n\n");
-}
-
-function projectsPage() {
-  return [
-    `# Projects`,
-    `> Experiments, side projects, and things built to be useful. ${projects.length} projects by ${site.name}, newest first. "Pre-ChatGPT" marks work made before ChatGPT launched on Nov. 30, 2022.`,
-    ...projects.map((p) =>
-      [
-        `## ${p.title}`,
-        `Made: ${p.made}${p.preGpt ? " (pre-ChatGPT)" : ""} · Tags: ${p.tags.join(", ")}`,
-        p.description,
-        ...(p.writeup ?? []),
-        `Link: ${p.href.startsWith("/") ? url(p.href) : p.href}`,
-      ].join("\n\n"),
+    link("Resume (PDF)", site.resume),
+    ...experiences.map((e) =>
+      doc(`## ${e.company}`, `${e.range} · ${e.location}`, e.summary, ...(brief ? [list(e.positions.map((p) => `${p.title}, ${p.dates}`))] : roles(e, "###")), `More: ${url(`/work/${e.slug}`)}`),
     ),
-  ].join("\n\n");
+  );
 }
 
-function projectDetail(slug: string) {
-  const p = projects.find((x) => x.slug === slug && x.page);
-  if (!p) return null;
-  return [
+function workDetail(e: Experience, brief: boolean) {
+  const links = [e.url && link("Website", e.url), e.linkedin && link("LinkedIn", e.linkedin)].filter(Boolean) as string[];
+  return doc(
+    `# ${e.company}`,
+    `> ${e.summary}`,
+    `${site.name}, ${e.positions[0].title} · ${e.range} · ${e.location}`,
+    e.stats && `## Highlights`,
+    stats(e),
+    `## What I worked on`,
+    ...e.writeup,
+    e.receipt && `## The receipt: what shipped`,
+    e.receipt && list(e.receipt.map((r) => `**${r.item}**, ${r.price}: ${r.note}`)),
+    `## Roles`,
+    ...roles(e, "###"),
+    longerStory(e.slug, brief),
+    e.press && `## In the news`,
+    e.press && list([`${link(e.press.title, e.press.href)}, ${e.press.outlet}, ${e.press.date}`]),
+    e.documents && `## Documents`,
+    e.documents && list(e.documents.map((d) => link(d.title, d.href))),
+    links.length > 0 && `## Links`,
+    links.length > 0 && list(links),
+    `Back to ${link("all experience", "/work")}.`,
+  );
+}
+
+function projectFacts(p: Project) {
+  const facts = [`Made: ${p.made}${p.preGpt ? " (pre-ChatGPT)" : ""}`, ...(p.facts ?? []).map((f) => `${f.label}: ${f.value}`)];
+  if (p.app?.free && !p.facts?.some((f) => f.label === "Price")) facts.push("Price: Free to download");
+  if (p.app) facts.push(`Released: ${day(p.app.released)}`);
+  return list([...facts, `Tags: ${p.tags.join(", ")}`]);
+}
+
+function projectLinks(p: Project) {
+  const links = (p.links ?? []).map((l) => link(l.label, l.href));
+  if (p.page) links.unshift(link(`${p.title} on this site`, `/projects/${p.slug}`));
+  else if (p.href) links.push(link(new URL(p.href).hostname.replace("www.", ""), p.href));
+  return links.length ? `Links: ${links.join(", ")}` : "This project is retired, so there’s nothing left to open.";
+}
+
+function projectsIndex() {
+  return doc(
+    `# Projects`,
+    `> Experiments, side projects, and things built to be useful. ${projects.length} projects by ${site.name}, newest first. “Pre-ChatGPT” marks work made before ChatGPT launched on Nov. 30, 2022.`,
+    ...projects.map((p) => doc(`## ${p.title}`, p.description, projectFacts(p), ...(p.page ? [] : (p.writeup ?? [])), projectLinks(p))),
+  );
+}
+
+function projectDetail(p: Project, brief: boolean) {
+  return doc(
     `# ${p.title}`,
     `> ${p.description}`,
-    `Made: ${p.made} · Tags: ${p.tags.join(", ")}`,
+    `Made by ${site.name}.`,
+    projectFacts(p),
     `## About the project`,
     ...(p.writeup ?? []),
+    longerStory(p.slug, brief),
+    p.links && `## Links`,
+    p.links && list(p.links.map((l) => link(l.label, l.href))),
     `Back to ${link("all projects", "/projects")}.`,
-  ].join("\n\n");
+  );
 }
 
 function about() {
-  return [
+  return doc(
     `# ${site.name}`,
     `> ${site.intro}`,
-    `- Building: ${experiences[0].company}`,
-    `- Background: Computer science and business`,
-    `- Also into: Photography and making things`,
+    list([`Building: ${experiences[0].company}`, `Background: Computer science and business`, `Also into: Photography and making things`, `Based in: ${site.location}`]),
+    `## Questions and answers`,
+    ...faq.map((f) => doc(`### ${f.q}`, f.a)),
     `## Education`,
-    ...education.map((e) => `- **${e.school}**: ${e.degree}, ${e.years}. ${e.honors.join(", ")}.`),
+    list(education.map((e) => `**${e.school}**: ${e.degree}, ${e.years}. ${e.honors.join(", ")}.`)),
     `## Organizations`,
-    ...organizations.map((o) =>
-      [`### ${o.name}`, `${o.years}. ${o.summary}`, o.roles.map((r) => `- ${r.title}, ${r.years}`).join("\n")].join("\n\n"),
-    ),
+    ...organizations.map((o) => doc(`### ${o.name}`, `${o.years}. ${o.summary}`, list(o.roles.map((r) => `${r.title}, ${r.years}`)))),
     `## Awards and recognition`,
-    ...awards.map((a) => `- **${a.name}**, ${a.issuer}, ${a.date}: ${a.detail}.`),
+    list(awards.map((a) => `**${a.name}**, ${a.issuer}, ${a.date}: ${a.detail}.`)),
     `## Photos`,
     `${photoCount} of Will’s photos are at ${url("/photos")}.`,
-  ].join("\n\n");
+  );
 }
 
-function contact() {
-  return [`# Contact`, `> ${contactCopy.lede}`, ...contactCopy.body, `## Ways to reach Will`, ...contactCopy.links.map((l) => `- ${l.label}: ${l.value} (${l.href})`)].join("\n\n");
-}
+const contact = () => doc(`# Contact`, `> ${contactCopy.lede}`, ...contactCopy.body, `## Ways to reach Will`, list(contactCopy.links.map((l) => `${l.label}: ${link(l.label === "Resume" ? "PDF" : l.value, l.href)}`)));
 
-function privacy() {
-  return [`# Privacy`, `> ${privacyCopy.lede}`, ...privacyCopy.sections.flatMap((s) => [`## ${s.title}`, ...s.body])].join("\n\n");
-}
+const privacy = () =>
+  doc(`# Privacy`, `> ${privacyCopy.lede}`, `Updated ${privacyCopy.updated}`, ...privacyCopy.sections.map((s) => doc(`## ${s.title}`, ...s.body)));
 
-function photos() {
-  return [`# Photos`, `> ${photoCount} photos taken by ${site.name}.`, `The images are at ${url("/src/ig/1.webp")} through ${url(`/src/ig/${photoCount}.webp`)}.`].join("\n\n");
-}
+const photos = () =>
+  doc(`# Photos`, `> ${photoCount} photos taken by ${site.name}.`, `The images are at ${url("/src/ig/1.webp")} through ${url(`/src/ig/${photoCount}.webp`)}. The highest number is the newest.`);
 
-export function markdownFor(path: string): string | null {
+const pages: Record<string, (brief: boolean) => string> = { "/": home, "/work": workIndex, "/projects": projectsIndex, "/about": about, "/contact": contact, "/privacy": privacy, "/photos": photos };
+
+// brief keeps the Ask prompt short: one paragraph per story chapter, and role details only on their own pages.
+export function markdownFor(path: string, brief = false): string | null {
   const p = ("/" + path).replace(/\/+/g, "/").replace(/\/$/, "") || "/";
-  if (p === "/") return home();
-  if (p === "/work") return work();
-  if (p === "/projects") return projectsPage();
-  if (p === "/about") return about();
-  if (p === "/contact") return contact();
-  if (p === "/privacy") return privacy();
-  if (p === "/photos") return photos();
-  const w = p.match(/^\/work\/([a-z0-9-]+)$/);
-  if (w) return workDetail(w[1]);
-  const pr = p.match(/^\/projects\/([a-z0-9-]+)$/);
-  if (pr) return projectDetail(pr[1]);
-  return null;
+  if (Object.hasOwn(pages, p)) return pages[p](brief);
+  const e = experiences.find((x) => p === `/work/${x.slug}`);
+  if (e) return workDetail(e, brief);
+  const made = projects.find((x) => x.page && p === `/projects/${x.slug}`);
+  return made ? projectDetail(made, brief) : null;
 }
 
-export const notFoundMarkdown = [
+export const notFoundMarkdown = doc(
   `# Page not found`,
   `There is no page at this address on ${site.url}. These are the main pages:`,
-  [
-    `- ${link("Home", "/")}`,
-    `- ${link("Work", "/work")}`,
-    `- ${link("Projects", "/projects")}`,
-    `- ${link("About", "/about")}`,
-    `- ${link("Contact", "/contact")}`,
-    `- ${link("llms.txt", "/llms.txt")}`,
-  ].join("\n"),
-].join("\n\n");
+  list([link("Home", "/"), link("Work", "/work"), link("Projects", "/projects"), link("About", "/about"), link("Photos", "/photos"), link("Contact", "/contact"), link("llms.txt", "/llms.txt")]),
+);
 
-export function llmsTxt() {
-  const [settle, toast] = experiences;
-  return [
-    `# ${site.name}`,
-    `> ${settle.positions[0].title} of Settle, which helps established public-sector (SLED) revenue teams identify and act on opportunities early. Previously ${toast.positions[0].title} at Toast. Based in ${site.location}.`,
-    `## When to use this site`,
-    `Use willfeldman.com for first-party facts about Will Feldman: his roles and their dates, the projects he has made and when, his education, and how to reach him. Every page is available as Markdown by sending Accept: text/markdown or adding .md to the path. The full site in one file is at ${url("/llms-full.txt")}.`,
-    `## Pages`,
-    [
-      `- ${link("Home", "/")}: summary and current work`,
-      `- ${link("Work", "/work")}: every role, with dates`,
-      ...experiences.map((e) => `- ${link(e.company, `/work/${e.slug}`)}: ${e.positions[0].title}, ${e.range}`),
-      `- ${link("Projects", "/projects")}: ${projects.length} projects, dated`,
-      ...projects.filter((p) => p.page).map((p) => `- ${link(p.title, p.href)}: ${p.description}`),
-      `- ${link("About", "/about")}: bio, education, organizations and awards`,
-      `- ${link("Photos", "/photos")}: ${photoCount} photos`,
-      `- ${link("Contact", "/contact")}: email and links`,
-      `- ${link("Privacy", "/privacy")}: what the site collects`,
-    ].join("\n"),
-    `## Contact`,
-    [`- Email: ${site.email}`, `- LinkedIn: ${site.linkedin}`, `- GitHub: ${site.github}`].join("\n"),
-  ].join("\n\n");
+// A Markdown copy names its page as the canonical address, so search engines don't index both.
+export function markdownHeaders(path: string, found: boolean) {
+  const headers = { "Content-Type": "text/markdown; charset=utf-8", Vary: "Accept" };
+  return found ? { ...headers, Link: `<${url(`/${path}`.replace(/^\/+/, "/"))}>; rel="canonical"` } : headers;
 }
 
-export function llmsFull() {
-  const pages = ["/", "/work", ...experiences.map((e) => `/work/${e.slug}`), "/projects", "/projects/classmate", "/about", "/contact"];
-  return pages.map((p) => `<!-- ${url(p)} -->\n\n${markdownFor(p)}`).join("\n\n---\n\n");
+export function llmsTxt() {
+  const entry = (path: string, label: string, note?: string) => `${link(label, path)}: ${note ?? pageInfo(path).description}`;
+  return doc(
+    `# ${site.name}`,
+    "> Will Feldman is a co-founder of Settle, a software company that helps public sector sales teams find opportunities before an RFP is public, decide which to pursue and win contracts. Will was previously a Senior Product Manager at Toast and is based in San Francisco, CA. Will also has three apps on the App Store: In Reserve, Atlas and Supper.",
+    "willfeldman.com is the first-party source for Will Feldman’s roles and dates, apps and projects, education and contact details. Will writes in the first person, so “I” on these pages means Will Feldman. Every page is available as Markdown. Send the header Accept: text/markdown or add .md to the page’s path. The whole site is in one file at https://willfeldman.com/llms-full.txt.",
+    `## Work`,
+    list([entry("/work", "Work", "Every role, with dates and results"), ...experiences.map((e) => entry(`/work/${e.slug}`, e.company, `${e.positions[0].title}, ${e.range}. ${e.summary}`))]),
+    `## Projects`,
+    list([
+      entry("/projects", "Projects", `All ${projects.length} projects, dated, with links`),
+      ...projects.filter((p) => p.page).map((p) => entry(`/projects/${p.slug}`, p.title, `${p.description} (${p.made})`)),
+    ]),
+    `## About`,
+    list([
+      entry("/", "Home", "Current work, headline numbers and apps"),
+      entry("/about", "About", "Answers to common questions, education, organizations and awards"),
+      entry("/photos", "Photos"),
+      entry("/contact", "Contact"),
+      entry("/privacy", "Privacy"),
+    ]),
+    `## Contact`,
+    list([`${link("Email", `mailto:${site.email}`)}: ${site.email}`, link("LinkedIn", site.linkedin), link("GitHub", site.github), link("App Store", site.appStore), link("Resume (PDF)", site.resume)]),
+  );
+}
+
+export function llmsFull(brief = false) {
+  const pages = pagePaths.filter((p) => !brief || p !== "/").map((p) => `<!-- ${url(p)} -->\n\n${markdownFor(p, brief)}`);
+  return [`# Every page of willfeldman.com\n\n${voice}`, ...pages].join("\n\n---\n\n");
 }

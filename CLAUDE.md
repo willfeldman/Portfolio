@@ -12,14 +12,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Architecture
 
-A Next.js (App Router) site deployed on Vercel, styled with the Graphite design system. See README.md for the full layout.
+A Next.js (App Router) site on Vercel, drawn as one big whiteboard. See README.md for the full layout.
 
-- **Content**: every fact lives in `content/site.ts` (experience, projects, education, organizations, awards, photos) and `content/pages.ts` (Contact and Privacy copy). Change facts there, never in page files, so the HTML, the Markdown copies, llms.txt and the Ask about Will prompt stay in sync.
-- **Pages**: `app/<route>/page.tsx`, pre-rendered. Work detail pages come from `app/work/[slug]`. Only Classmate has its own project page.
-- **Styles**: `app/styles/tokens.css` (Graphite tokens, light and dark), `graphite.css` (Graphite components, `.gr-*`), `motion.css` (entrances, loops, button states, all with reduced-motion fallbacks) and `site.css` (site layout). Use tokens, not raw colors.
-- **Agent readability**: `lib/markdown.ts` renders each page as Markdown. `proxy.ts` serves it for `Accept: text/markdown`, `app/md` serves `<path>.md`, and `app/llms.txt` and `app/llms-full.txt` build from it. Every page has one H1, a canonical URL and JSON-LD (`lib/structured-data.tsx`).
-- **Ask about Will**: `components/AskPanel.tsx` (UI), `lib/ask-answers.ts` (prewritten answers to the suggested questions), `app/api/ask/route.ts` (model call through the AI Gateway) and `lib/ask-budget.ts` (credit floor, daily cap and rate limit). When Ask is unavailable the hero shows `components/CardStack.tsx`.
+- **Content**: every fact lives in `content/` (`site.ts`, `stories/`, `faq.ts`, `pages.ts`). Change facts there, never in page files, so the HTML, Markdown copies, llms.txt, JSON-LD and the Ask prompt stay in sync.
+- **Pages**: `app/(site)/<route>/page.tsx`, pre-rendered, one folder per job and project. Each page has its own design: `<World name>` picks its colors (`app/styles/worlds.css`) and its scene lives in `components/worlds/`.
+- **Drawing**: `lib/rough.ts` and `components/ink/` make the hand-drawn shapes, seeded so the server and browser match. `components/Board.tsx` lets visitors draw on any page.
+- **Styles**: use the tokens in `app/styles/tokens.css` and `board.css`, not raw colors. Every animation needs a reduced-motion state.
+- **Search and agents**: each page has one h1, its real text in the server HTML, metadata from `lib/pages.ts`, JSON-LD from `lib/structured-data.tsx` and a Markdown twin from `lib/markdown.ts` (served by `proxy.ts` and `app/md`).
+- **Ask about Will**: `components/AskPanel.tsx` (UI), `lib/ask-answers.ts` (prewritten answers), `app/api/ask/route.ts` (model call) and `lib/ask-budget.ts` (credit floor, daily cap and rate limit). When Ask is unavailable the speech bubble in `components/HeroStage.tsx` says three facts instead.
 
 ## Static assets
 
-Images live in `public/src/` (logos, screenshots, `ig/` photos) and `public/img/projects/` (project card images). Reference them with root-relative paths.
+Images live in `public/src/` (logos, `ig/` photos), `public/img/projects/` (project images) and `public/stories/` (story figures). Reference them with root-relative paths.

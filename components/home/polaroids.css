@@ -1,0 +1,18 @@
+.off-hours { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 28px 72px; }
+.off-hours .note { margin: 6px 0 10px; }
+.off-hours .gr-btn { margin-left: -14px; }
+.prints { display: flex; }
+.print { position: relative; flex: none; width: 188px; padding: 11px 11px 42px; background: #ffffff; border: 2px solid #1e1e1e; border-radius: 3px 5px 4px 6px; rotate: -5deg; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; box-shadow: 0 10px 18px -12px #00000066; }
+.print:nth-child(2) { rotate: 3deg; margin: 26px 0 0 -14px; }
+.print:nth-child(3) { rotate: -2deg; margin: 4px 0 0 -14px; }
+.print:active { cursor: grabbing; z-index: 2; }
+.print img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 1.5px solid #1e1e1e; }
+.print::before { content: ""; position: absolute; top: -13px; left: 50%; width: 28px; height: 28px; margin-left: -14px; border: 2.5px solid #1e1e1e; border-radius: 48% 52% 50% 50%; background: radial-gradient(circle at 35% 30%, #ffffff 0 12%, transparent 14%), var(--blue); }
+.print:nth-child(2)::before { background-color: var(--red); }
+.print:nth-child(3)::before { background-color: var(--green); }
+@media (max-width: 620px) {
+  .off-hours { display: block; }
+  .prints { margin-top: 32px; }
+  .print { width: 34%; padding: 7px 7px 26px; }
+  .print:nth-child(n + 2) { margin-left: -2%; }
+}

@@ -10,13 +10,13 @@ export const contactCopy = {
     { label: "Email", value: site.email, href: `mailto:${site.email}` },
     { label: "LinkedIn", value: "linkedin.com/in/feldmanwill", href: site.linkedin },
     { label: "GitHub", value: "github.com/willfeldman", href: site.github },
-    { label: "Resume", value: "Google Drive", href: site.resume },
+    { label: "Resume", value: "PDF", href: site.resume },
   ],
 };
 
 export const privacyCopy = {
   lede: "This site collects as little as it can: no accounts, no cookies, no advertising and no tracking across other sites.",
-  updated: "Nov. 1, 2026",
+  updated: "Dec. 24, 2026",
   sections: [
     {
       title: "Visits",
@@ -31,6 +31,13 @@ export const privacyCopy = {
         "The suggested questions on the home page are answered in your browser and send nothing. A question you type is sent through the Vercel AI Gateway to a small AI model (Gemini 2.5 Flash-Lite by Google, or one from OpenAI or DeepSeek as a fallback) to write the answer from this site’s pages. The site does not store your questions or the answers, and it keeps your IP address only briefly in memory to limit how many questions each visitor can ask.",
         "To keep bots from flooding it, the question box uses Vercel BotID, which runs an invisible check in your browser when you send a question.",
         "Please don’t type personal or sensitive information into the question box.",
+      ],
+    },
+    {
+      title: "Drawing on the board",
+      body: [
+        "Anything you draw or write on the board stays in your own browser, and so do your best scores in the small games. None of it is ever sent anywhere.",
+        "Wipe, in the marker tray, removes the drawing and notes from the page you’re on. To remove everything at once, best scores included, clear this site’s data in your browser settings.",
       ],
     },
     {

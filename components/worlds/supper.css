@@ -1,0 +1,132 @@
+/* Supper: a kitchen in marker. The receipt runs down the left, the shelf and the stove down the right. */
+.sp-page { gap: 40px; }
+.sp-page > .chapters { margin: 32px 0; }
+.world:has(.sp-page) { overflow-x: clip; }
+.sp-kitchen { --lemon: light-dark(#fff3a3, #fff0a0); --zest: light-dark(#f2c200, #d9a900); display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 0 72px; align-items: start; }
+.sp-title { grid-area: 1 / 2; display: flex; flex-direction: column; gap: 24px; }
+.sp-title .display-lg { font-size: clamp(64px, 9vw, 116px); line-height: 0.95; }
+.sp-title .piece-icon { width: 76px; height: 76px; }
+.sp-paper { grid-area: 1 / 1 / span 3; z-index: 2; rotate: -1.2deg; font-family: var(--font-typewriter), monospace; }
+.sp-pantry { grid-area: 2 / 2; z-index: 4; margin-top: 44px; }
+.sp-stove { grid-area: 3 / 2; margin-top: 40px; }
+.sp-about { grid-area: 4 / 2; margin-top: 72px; }
+.sp-bag { grid-area: 4 / 1; align-self: end; width: 300px; max-width: 100%; }
+
+/* The receipt */
+.sp-receipt, .sp-stub { position: relative; background: var(--paper); border: solid var(--ink); border-width: 0 2.5px; padding: 26px 22px 24px; }
+.sp-receipt { border-bottom: 2.5px dashed var(--border-strong); }
+.sp-tear { position: absolute; left: -2.5px; top: -13px; width: calc(100% + 5px); height: 14px; overflow: visible; }
+.sp-tear--end { top: auto; bottom: -13px; scale: 1 -1; }
+.sp-tear path { vector-effect: non-scaling-stroke; }
+.sp-store { margin: 0 0 18px; text-align: center; font-size: 27px; line-height: 30px; }
+.sp-store span { display: block; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.sp-scan { position: relative; --row: 42px; }
+.sp-rows { margin: 0; padding: 0; list-style: none; }
+.sp-rows li, .sp-total { display: flex; justify-content: space-between; gap: 8px; height: var(--row); align-items: center; margin: 0; font-size: 18px; line-height: 1; }
+.sp-rows li span:first-child { position: relative; white-space: nowrap; }
+.sp-rows li span:first-child::after { content: ""; position: absolute; left: -5px; top: 44%; width: calc(100% + 10px); height: 3px; border-radius: 3px; background: var(--green); rotate: -1.5deg; scale: 0 1; transform-origin: 0 50%; transition: scale 0.25s var(--ease-travel); }
+.sp-rows li[data-seen] span:first-child::after { scale: 1 1; }
+.sp-rows li[data-seen] { color: var(--text-secondary); }
+.sp-total { border-top: 2px dashed var(--border-strong); margin-top: 8px; padding-top: 6px; font-size: 20px; }
+.sp-all { width: 100%; margin-top: 14px; font-family: var(--hand); }
+.sp-phone { position: absolute; left: -40px; right: -46px; top: calc(var(--at) * var(--row)); height: 168px; margin-top: -84px; rotate: 1.6deg; cursor: grab; touch-action: none; transition: top 0.25s var(--ease-arrive), scale 0.2s var(--ease-arrive); border-radius: 30px; }
+.sp-phone[data-held] { cursor: grabbing; scale: 1.02; transition: scale 0.2s; }
+.sp-phone svg { width: 100%; height: 100%; overflow: visible; }
+.sp-phone svg path { vector-effect: non-scaling-stroke; }
+.sp-phone::before { content: ""; position: absolute; inset: 6px 10px; border-radius: 24px; background: color-mix(in srgb, var(--blue-fill) 24%, transparent); }
+.sp-phone svg { position: relative; }
+@keyframes sp-beam { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.sp-beam { animation: sp-beam 1.2s ease-in-out infinite; }
+
+/* The facts are the end of the same receipt */
+.sp-stub { padding-top: 22px; }
+.sp-stub dl { margin: 0; }
+.sp-stub dl div { padding: 9px 0; }
+.sp-stub dt { font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.sp-stub dd { margin: 0; font-size: 19px; line-height: 25px; }
+.sp-bars { display: block; width: 100%; height: 54px; margin-top: 16px; }
+.sp-stub > p { margin: 8px 0 0; text-align: center; font-size: 14px; }
+
+/* The shelf */
+.sp-hint { margin: 0 0 8px; max-width: 420px; min-height: 44px; }
+.sp-pantry ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px 0; }
+.sp-pantry li { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.sp-pantry button { position: relative; z-index: 1; width: 100%; padding: 0; border: 0; background: none; cursor: grab; touch-action: pan-y; }
+.sp-pantry button:active { cursor: grabbing; z-index: 9; }
+.sp-pantry button:disabled { cursor: default; }
+.sp-art { display: block; width: 116px; max-width: 100%; margin: 0 auto -3px; user-select: none; -webkit-user-select: none; }
+.sp-art svg { display: block; width: 100%; overflow: visible; transition: rotate 0.25s var(--ease-arrive), translate 0.25s var(--ease-arrive); transform-origin: 50% 95%; }
+.sp-pantry li[data-state="ready"] button:hover .sp-art svg { rotate: -5deg; translate: 0 -5px; }
+.sp-pantry li:is([data-state="waiting"], [data-state="cooking"]) .sp-art { opacity: 0.16; filter: grayscale(1); }
+.sp-word { font-weight: 700; font-size: 17px; font-family: var(--hand); fill: var(--ink); }
+.sp-word--sm { font-size: 14px; }
+.sp-plank { display: block; width: 100%; height: 18px; overflow: visible; }
+.sp-plank path { vector-effect: non-scaling-stroke; }
+.sp-label { padding: 5px 2px 0; font-size: 15px; line-height: 20px; text-align: center; }
+
+/* The stove */
+.sp-stove, .sp-top { position: relative; }
+.sp-top { padding-top: 34px; }
+.sp-counter { position: absolute; left: 50%; top: calc(100% - 7px); width: 3000px; height: 40px; margin-left: -1500px; pointer-events: none; }
+.sp-dog .sp-art { overflow: visible; }
+.sp-tail { transform-box: fill-box; transform-origin: 0 100%; animation: sp-tail 2.6s ease-in-out infinite; }
+@keyframes sp-tail { 0%, 40%, 100% { rotate: 0deg; } 50%, 66%, 82% { rotate: 12deg; } 58%, 74%, 90% { rotate: -9deg; } }
+.sp-ticket { position: absolute; right: 0; top: -6px; z-index: 2; width: 250px; min-height: 84px; padding: 14px 18px; display: flex; flex-direction: column; gap: 4px; font-size: 16px; line-height: 23px; background: var(--paper); border-radius: 12px; rotate: 1.5deg; }
+.sp-ticket[data-found] { animation: sp-ding 0.6s cubic-bezier(0.3, 1.7, 0.5, 1); }
+.sp-ticket > :not(svg) { align-self: flex-start; background: var(--paper); border-radius: 6px; padding: 0 4px; margin: 0 -4px; }
+@keyframes sp-ding { from { scale: 0.7; rotate: -9deg; } }
+.sp-pan { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 40px; }
+.sp-pan svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sp-skillet { transform-box: fill-box; transform-origin: 40% 80%; }
+.sp-bit { transform-box: fill-box; transform-origin: center; }
+.sp-pop { transform-box: fill-box; transform-origin: center; animation: sp-pop 0.4s cubic-bezier(0.3, 1.7, 0.5, 1) backwards; }
+@keyframes sp-pop { from { transform: translateY(-46px) scale(0.2); opacity: 0; } }
+.sp-flame { transform-box: fill-box; transform-origin: 50% 100%; animation: sp-flame 0.42s ease-in-out infinite alternate; }
+@keyframes sp-flame { from { transform: scale(1, 0.78) skewX(-4deg); } to { transform: scale(0.94, 1.12) skewX(5deg); } }
+.sp-flames { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.3s; }
+.sp-flames[data-hot] { transform: scaleY(1.25); }
+.sp-steam { opacity: 0; transition: opacity 0.6s; }
+.sp-steam[data-hot] { opacity: 0.7; }
+.sp-steam > * { animation: sp-steam 2.1s linear infinite; }
+@keyframes sp-steam { from { transform: translateY(26px); opacity: 0; } 40% { opacity: 1; } to { transform: translateY(-26px); opacity: 0; } }
+.sp-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 46px; }
+.sp-tools .note { margin: 0; color: var(--green); }
+
+@media (max-width: 1000px) {
+  .sp-kitchen { grid-template-columns: 270px minmax(0, 1fr); gap: 0 60px; }
+  .sp-title { grid-area: 1 / 1 / 2 / 3; margin-bottom: 40px; }
+  .sp-paper { grid-area: 2 / 1 / span 3; }
+  .sp-pantry { margin-top: 0; }
+  .sp-dog { display: none !important; }
+  .sp-pantry ul { grid-template-columns: repeat(3, 1fr); }
+  .sp-ticket { position: relative; right: auto; top: auto; width: auto; margin-bottom: 26px; }
+}
+@media (max-width: 640px) {
+  .sp-kitchen { grid-template-columns: 43% minmax(0, 1fr); gap: 0 22px; }
+  .sp-title .piece-icon { width: 60px; height: 60px; }
+  .sp-paper { display: contents; }
+  .sp-receipt { grid-area: 2 / 1; rotate: -1deg; padding: 18px 10px 14px; z-index: 5; font-family: var(--font-typewriter), monospace; border-bottom-style: solid; }
+  .sp-pantry { grid-area: 2 / 2; }
+  .sp-dog { display: flex !important; }
+  .sp-bag { display: none; }
+  .sp-stove { grid-area: 3 / 1 / 4 / 3; }
+  .sp-about { grid-area: 4 / 1 / 5 / 3; }
+  .sp-stub { grid-area: 5 / 1 / 6 / 3; margin-top: 56px; font-family: var(--font-typewriter), monospace; }
+  .sp-store { font-size: 19px; line-height: 22px; }
+  .sp-store span { font-size: 12px; }
+  .sp-scan { --row: 44px; }
+  .sp-rows li { font-size: 14px; }
+  .sp-total { font-size: 15px; }
+  .sp-all { height: auto; min-height: 44px; padding: 6px 4px; white-space: normal; font-size: 14px; line-height: 18px; }
+  .sp-phone { left: -16px; right: -18px; height: 92px; margin-top: -46px; border-radius: 16px; }
+  .sp-phone::before { inset: 4px 6px; border-radius: 14px; }
+  .sp-pantry ul { grid-template-columns: repeat(2, 1fr); gap: 6px 0; }
+  .sp-hint { font-size: 15px; }
+  .sp-art { width: 74px; }
+  .sp-plank { height: 13px; }
+  .sp-label { font-size: 13px; line-height: 16px; padding-top: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-beam, .sp-flame, .sp-steam > *, .sp-pop, .sp-ticket[data-found] { animation: none; }
+  .sp-phone, .sp-flames, .sp-art svg { transition: none; }
+}

@@ -1,0 +1,10 @@
+.pv { max-width: 940px; }
+.pv section { display: grid; grid-template-columns: 116px minmax(0, 680px); gap: 0 48px; align-items: start; }
+.pv section + section { margin-top: 48px; }
+.pv-draw { width: 116px; height: 116px; overflow: visible; }
+.pv-text { display: flex; flex-direction: column; gap: 12px; }
+.pv-text h2 { margin: 0; font-size: 27px; line-height: 34px; }
+@media (max-width: 760px) {
+  .pv section { grid-template-columns: 1fr; gap: 10px; }
+  .pv-draw { width: 76px; height: 76px; }
+}

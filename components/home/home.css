@@ -1,0 +1,11 @@
+/* The home page's sections, below the hero. */
+.home { width: min(1344px, 100% - 96px); margin: 0 auto; }
+.home__part { margin-top: clamp(96px, 11vw, 160px); }
+.home__part:last-child { margin-bottom: 96px; }
+.home__part h2 { margin: 0; }
+.home__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 24px; }
+@media (max-width: 900px) { .home { width: calc(100% - 56px); } }
+@media (max-width: 760px) {
+  .home { width: calc(100% - 32px); }
+  .home__head .gr-btn { margin-left: -14px; }
+}

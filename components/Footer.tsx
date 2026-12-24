@@ -2,43 +2,43 @@ import Link from "next/link";
 import { site } from "@/content/site";
 import { Icon } from "./Icon";
 import { CopyEmail } from "./CopyEmail";
+import { HighFive } from "./people/HighFive";
+import "./people/footer.css";
 
 export function Footer() {
   return (
     <footer id="contact" className="site-footer">
-      <div className="site-footer__inner">
-        <div className="site-footer__cta m-reveal">
-          <div className="site-footer__copy">
-            <h2 className="display-md">Let’s talk.</h2>
-            <p className="lede">Have something in mind, or just want to connect? My inbox is open.</p>
+      <div className="ft">
+        <div className="ft-talk">
+          <div>
+            <h2>Let’s talk.</h2>
+            <div className="row-wrap">
+              <a className="gr-btn gr-btn--primary gr-btn--lg" href={`mailto:${site.email}`}>
+                <Icon name="mail" />
+                <span>{site.email}</span>
+              </a>
+              <CopyEmail />
+            </div>
           </div>
-          <div className="row-wrap">
-            <a className="gr-btn gr-btn--primary gr-btn--lg" href={`mailto:${site.email}`}>
-              <Icon name="mail" />
-              <span>{site.email}</span>
-            </a>
-            <CopyEmail />
-          </div>
+          <HighFive />
         </div>
-        <div className="site-footer__bar">
-          <div className="row-wrap row-wrap--tight">
-            <a className="gr-btn gr-btn--ghost" href={site.github}>
-              <Icon name="github" />
-              <span>GitHub</span>
-            </a>
-            <a className="gr-btn gr-btn--ghost" href={site.linkedin}>
-              <Icon name="linkedin" />
-              <span>LinkedIn</span>
-            </a>
-            <a className="gr-btn gr-btn--ghost" href={site.resume}>
-              <Icon name="file" />
-              <span>Resume</span>
-            </a>
-            <Link className="gr-btn gr-btn--ghost" href="/privacy">
-              <span>Privacy</span>
-            </Link>
-          </div>
-        </div>
+        <ul className="ft-links">
+          <li>
+            <a href={site.github}>GitHub</a>
+          </li>
+          <li>
+            <a href={site.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={site.appStore}>App Store</a>
+          </li>
+          <li>
+            <a href={site.resume}>Resume</a>
+          </li>
+          <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
+        </ul>
       </div>
     </footer>
   );
