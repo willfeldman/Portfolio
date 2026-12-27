@@ -46,7 +46,8 @@ export function Board() {
   const [fresh, setFresh] = useState(0);
   const history = useRef<Ink[]>([]);
   const live = useRef<Stroke | null>(null);
-  const loaded = useRef("");
+  const [loadedPath, setLoadedPath] = useState("");
+  const persisted = useRef<Ink>(empty);
   const held = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -55,18 +56,21 @@ export function Board() {
       saved = JSON.parse(localStorage.getItem(key(path)) ?? "null") ?? empty;
     } catch {}
     history.current = [];
-    loaded.current = path;
+    persisted.current = saved;
+    setLoadedPath(path);
     setInk(saved);
     setTool(null);
   }, [path]);
 
   useEffect(() => {
-    if (loaded.current !== path) return;
+    // Wait for this page's ink to load before writing, and leave restored drawings alone.
+    if (loadedPath !== path || persisted.current === ink) return;
     try {
       if (ink.strokes.length || ink.notes.length) localStorage.setItem(key(path), JSON.stringify(ink));
       else localStorage.removeItem(key(path));
+      persisted.current = ink;
     } catch {}
-  }, [ink, path]);
+  }, [ink, loadedPath, path]);
 
   const remember = () => (history.current = [...history.current.slice(-30), ink]);
   const undo = useCallback(() => {
@@ -90,7 +94,17 @@ export function Board() {
   // Positions are measured from the middle of the page, so a drawing stays put when the window changes width.
   const at = (e: React.PointerEvent) => [Math.round(e.pageX - document.body.clientWidth / 2), Math.round(e.pageY)];
   const erase = (x: number, y: number) =>
-    setInk((now) => ({ ...now, strokes: now.strokes.filter((s) => !s.p.some((v, i) => i % 2 === 0 && Math.hypot(v - x, s.p[i + 1] - y) < 18)) }));
+    setInk((now) => {
+      const strokes = now.strokes.filter(({ p }) => {
+        for (let i = 0; i < p.length; i += 2) {
+          const dx = p[i] - x;
+          const dy = p[i + 1] - y;
+          if (dx * dx + dy * dy < 18 * 18) return false;
+        }
+        return true;
+      });
+      return strokes.length === now.strokes.length ? now : { ...now, strokes };
+    });
 
   const down = (e: React.PointerEvent) => {
     if (e.button !== 0) return;
