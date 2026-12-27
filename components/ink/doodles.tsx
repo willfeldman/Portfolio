@@ -220,6 +220,17 @@ const drawings: Record<string, React.ReactNode> = {
       <Oval cx={52} cy={91} w={16} h={10} wash="var(--red-fill)" />
     </>
   ),
+  runflat: (
+    <>
+      <Poly points={[[5, 30], [41, 17], [78, 30], [113, 17], [115, 84], [79, 97], [42, 84], [6, 97]]} wash="var(--teal-fill)" />
+      <Poly points={[[41, 17], [78, 30], [79, 97], [42, 84]]} wash="var(--green-fill)" />
+      <Line points={[[7, 44], [23, 55], [29, 72], [44, 76], [62, 89]]} stroke="var(--blue)" sw={4} />
+      <Line points={[[17, 78], [21, 56], [46, 41], [56, 70], [79, 68], [92, 45]]} dash="4 6" sw={3.2} />
+      <Oval cx={17} cy={78} w={11} wash="var(--yellow-fill)" />
+      <Blob points={[[92, 48], [72, 25], [76, 10], [92, 4], [108, 11], [111, 25]]} wash="var(--orange-fill)" sw={3} />
+      <Face x={92} y={21} s={0.9} />
+    </>
+  ),
   "dock-folders": (
     <>
       <Box x={5} y={80} w={110} h={17} r={7} wash="var(--gray-fill)" sw={2.6} />

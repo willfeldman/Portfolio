@@ -9,7 +9,7 @@ import { kinds } from "./indexes/kinds";
 import { type CardProject, ProjectCard } from "./ProjectCard";
 
 // Twelfths of the wall each project takes.
-const spans: Record<string, number> = { "dock-folders": 7, "in-reserve": 5, atlas: 5.6, needledrop: 6.4, supper: 7.6, readu: 4.4, classmate: 5.6, "portfolio-website": 4, "chrome-commands": 4, "food-reviews": 4 };
+const spans: Record<string, number> = { runflat: 6.5, "dock-folders": 5.5, "in-reserve": 5.5, atlas: 6.5, needledrop: 6.25, supper: 5.75, readu: 5.6, classmate: 6.4, "portfolio-website": 4, "chrome-commands": 4, "food-reviews": 4 };
 const tilts = [-1.6, 1.4, 2, -1.2, -2.2, 2.6, 1.2, -3, 2.4];
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -26,6 +26,7 @@ export const cannedAnswers: CannedAnswer[] = [
     chip: "What has Will built?",
     chunks: [
       "Will Feldman has three apps on the App Store: In Reserve for tracking workouts, Atlas for learning geography and Supper for cooking with what’s on hand. ",
+      "He made Runflat for finding flatter runs and walks and open sourced its routing engine. ",
       "Will also built Dock Folders, which brings iPhone-style folders to the Mac Dock. ",
       `The site covers ${projects.length} projects going back to high school.`,
     ],

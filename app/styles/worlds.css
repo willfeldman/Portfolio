@@ -7,6 +7,7 @@ body:has([data-world="northeastern-its"]) { --board: light-dark(#fff5f5, #1d1213
 body:has([data-world="pausecircleplay"]) { color-scheme: dark; --board: #0d0d0d; --dot: #222222; --paper: #181818; --ink: #ffffff; --pen: var(--font-marker), var(--hand); }
 body:has([data-world="freelance"]) { color-scheme: dark; --board: #130f24; --dot: #2b2450; --paper: #1d1836; --pen: var(--font-marker), var(--hand); }
 body:has([data-world="statapile"]) { --board: light-dark(#fff8ec, #1d160c); --dot: light-dark(#f3e1c0, #362a18); --paper: light-dark(#fffdf8, #281f13); --accent: var(--orange); }
+body:has([data-world="runflat"]) { --board: light-dark(#eefaf5, #0b211e); --dot: light-dark(#c8e7dc, #193d36); --paper: light-dark(#ffffff, #11332d); --accent: var(--teal); }
 body:has([data-world="in-reserve"]) { color-scheme: dark; --board: #0f1113; --dot: #23272c; --paper: #171a1d; }
 body:has([data-world="atlas"]) { --board: light-dark(#e6f7fb, #0b1e26); --dot: light-dark(#bfe3ec, #1a3a46); --paper: light-dark(#ffffff, #122a34); --accent: var(--teal); }
 body:has([data-world="needledrop"]) { color-scheme: dark; --board: #08242c; --dot: #15404b; --paper: #0f323c; --ink: #f6f1e7; --accent: #f26b3a; }

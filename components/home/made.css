@@ -17,6 +17,10 @@ li:nth-child(2) > .app:hover .app__icon { rotate: 5deg; }
 .apps__note { position: absolute; left: calc(var(--phone) + 32px); bottom: 12px; margin: 0; color: var(--green); }
 
 .made__side { display: flex; flex-direction: column; gap: 40px; }
+.made__map { display: flex; align-items: center; gap: 20px; }
+.made__map svg { width: 28%; height: auto; flex: none; rotate: -5deg; }
+.made__map:hover svg, .made__map:focus-visible svg { rotate: 3deg; }
+@media (prefers-reduced-motion: no-preference) { .made__map svg { transition: rotate 0.3s var(--ease-arrive); } }
 .mac { display: block; }
 .mac__art { position: relative; display: block; width: 68%; margin-bottom: 12px; }
 .duo__disc { transform-origin: 318px 150px; }
@@ -40,6 +44,8 @@ li:nth-child(2) > .app:hover .app__icon { rotate: 5deg; }
 @media (max-width: 1080px) {
   .made { grid-template-columns: 1fr; }
   .made__side { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .made__map { grid-column: 1 / -1; }
+  .made__map svg { max-width: 130px; }
   .mac__art { width: 100%; }
 }
 @media (max-width: 700px) {

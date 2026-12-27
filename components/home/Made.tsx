@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Doodle } from "@/components/ink/doodles";
 import { Icon } from "@/components/Icon";
 import { type Project, projects } from "@/content/site";
 import { Callout, Duo, Laptop, Phone } from "./drawings";
@@ -7,6 +8,7 @@ import "./made.css";
 const pick = (slug: string) => projects.find((p) => p.slug === slug)!;
 const apps = [pick("in-reserve"), pick("atlas"), pick("supper")];
 const colors = ["red", "teal", "green"];
+const runflat = pick("runflat");
 const dock = pick("dock-folders");
 const record = pick("needledrop");
 const page = (p: Project) => `/projects/${p.slug}`;
@@ -43,6 +45,13 @@ export function Made() {
           <p className="note apps__note">All three are on the App Store.</p>
         </div>
         <div className="made__side">
+          <Link className="made__map" href={page(runflat)}>
+            <Doodle name={runflat.slug} />
+            <span>
+              <h3 className="heading">{runflat.title}</h3>
+              <span className="app__text">Find a flatter run or walk with the app and its open source route planner.</span>
+            </span>
+          </Link>
           <Link className="mac" href={page(dock)}>
             <span className="mac__art">
               <Laptop />

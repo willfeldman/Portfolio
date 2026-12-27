@@ -67,6 +67,10 @@ const info: Record<string, { title: string; description: string }> = {
     title: "Projects and apps",
     description: `Explore all ${projects.length} projects by Will Feldman, from a high school grade calculator to iPhone apps for tracking workouts, learning geography and cooking.`,
   },
+  "/projects/runflat": {
+    title: "Runflat, a flatter way to run or walk",
+    description: "Compare distance, climbing and steepness with Runflat, Will Feldman’s iPhone and Apple Watch app. Try the open source route planner in your browser.",
+  },
   "/projects/dock-folders": {
     title: "Dock Folders, iOS-style folders for the Mac Dock",
     description: "Dock Folders is a free, open source app by Will Feldman that adds iPhone-style folders to the Mac Dock, complete with jiggle mode.",

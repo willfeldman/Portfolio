@@ -164,7 +164,7 @@ function sourceCode(p: Project) {
       "@id": id(`/projects/${p.slug}`, "source"),
       name: l.href.split("/").pop(),
       codeRepository: l.href,
-      programmingLanguage: "Swift",
+      programmingLanguage: l.language ?? "Swift",
       license: projectNode(p).license,
       author: will,
       targetProduct: ref(projectId(p)),

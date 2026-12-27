@@ -7,6 +7,7 @@ import { northeasternIts } from "./northeastern-its";
 import { pausecircleplay } from "./pausecircleplay";
 import { freelance } from "./freelance";
 import { statapile } from "./statapile";
+import { runflat } from "./runflat";
 import { dockFolders } from "./dock-folders";
 import { inReserve } from "./in-reserve";
 import { atlas } from "./atlas";
@@ -23,6 +24,7 @@ export const stories: Record<string, Chapter[]> = {
   pausecircleplay,
   freelance,
   statapile,
+  runflat,
   "dock-folders": dockFolders,
   "in-reserve": inReserve,
   atlas,

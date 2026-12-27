@@ -327,7 +327,7 @@ export type Project = {
   // Projects with their own page on this site.
   page?: boolean;
   icon?: string;
-  links?: { label: string; href: string }[];
+  links?: { label: string; href: string; language?: string }[];
   facts?: { label: string; value: string }[];
   // For search engines and assistants: what kind of software this is.
   app?: { os: string; category: string; free: boolean; released: string };
@@ -336,6 +336,33 @@ export type Project = {
 
 // Newest first. preGpt: made before ChatGPT launched on Nov. 30, 2022.
 export const projects: Project[] = [
+  {
+    slug: "runflat",
+    title: "Runflat",
+    made: "Dec. 2026",
+    page: true,
+    icon: "/play/icons/runflat.webp",
+    tags: ["iOS", "watchOS", "JavaScript", "Open source"],
+    description: "An iPhone and Apple Watch app for finding flatter runs and walks. I open sourced the routing engine so you can try it in your browser.",
+    image: "/img/projects/runflat.png",
+    alt: "Runflat on an iPhone showing a route from Church and Market to the Panhandle in San Francisco",
+    href: "/projects/runflat",
+    links: [
+      { label: "See the app", href: "https://runflat.willfeldman.com/" },
+      { label: "Plan a route", href: "https://willfeldman.github.io/runflat/" },
+      { label: "Routing code", href: "https://github.com/willfeldman/runflat", language: "JavaScript" },
+    ],
+    facts: [
+      { label: "App", value: "iPhone and Apple Watch" },
+      { label: "US price", value: "$0.99 once" },
+      { label: "Web planner", value: "Free, no account needed" },
+      { label: "Routing engine", value: "JavaScript, no dependencies" },
+    ],
+    writeup: [
+      "In San Francisco, the shortest way to get somewhere can take you straight up a hill. I wanted to know how far out of my way I’d have to go to skip it.",
+      "Take the run from Union Square to Fisherman’s Wharf. Going through the Stockton Tunnel instead of up Powell Street saves about 95 feet of climbing. The detour adds just 0.04 miles.",
+    ],
+  },
   {
     slug: "dock-folders",
     title: "Dock Folders",
