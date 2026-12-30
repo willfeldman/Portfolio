@@ -148,7 +148,7 @@ function projectNode(p: Project) {
       datePublished: p.app.released,
       installUrl: store.href,
       isAccessibleForFree: p.app.free,
-      offers: { "@type": "Offer", price: 0, priceCurrency: "USD", url: store.href },
+      offers: { "@type": "Offer", price: p.app.free ? 0 : p.app.priceUSD, priceCurrency: "USD", url: store.href },
     };
   }
   if (p.href?.includes("github.com")) return { "@type": "SoftwareSourceCode", ...common, codeRepository: p.href };

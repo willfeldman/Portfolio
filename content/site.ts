@@ -11,9 +11,9 @@ export const site = {
   appStore: "https://apps.apple.com/us/developer/will-feldman/id1467432627",
   tagline: "A product person and builder at heart.",
   intro:
-    "I co-founded Settle to help sales teams win public sector deals. I also build apps on the side, and three are on the App Store.",
+    "I co-founded Settle to help sales teams win public sector deals. I also build apps on the side, and four are on the App Store.",
   description:
-    "Will Feldman co-founded Settle and was a Senior Product Manager at Toast. Will built In Reserve, Atlas and Supper, all on the App Store.",
+    "Will Feldman co-founded Settle and was a Senior Product Manager at Toast. Will built Runflat, In Reserve, Atlas and Supper, all on the App Store.",
   location: "San Francisco, CA",
   portrait: "/src/profile.jpg",
 };
@@ -330,7 +330,7 @@ export type Project = {
   links?: { label: string; href: string; language?: string }[];
   facts?: { label: string; value: string }[];
   // For search engines and assistants: what kind of software this is.
-  app?: { os: string; category: string; free: boolean; released: string };
+  app?: { os: string; category: string; free: boolean; priceUSD?: number; released: string };
   writeup?: string[];
 };
 
@@ -347,9 +347,11 @@ export const projects: Project[] = [
     image: "/img/projects/runflat.png",
     alt: "Runflat on an iPhone showing a route from Church and Market to the Panhandle in San Francisco",
     href: "/projects/runflat",
+    app: { os: "iOS", category: "HealthApplication", free: false, priceUSD: 0.99, released: "2026-12-30" },
     links: [
-      { label: "See the app", href: "https://runflat.willfeldman.com/" },
+      { label: "App Store", href: "https://apps.apple.com/us/app/runflat-low-hill-routes/id6852584254" },
       { label: "Plan a route", href: "https://willfeldman.github.io/runflat/" },
+      { label: "Website", href: "https://runflat.willfeldman.com/" },
       { label: "Routing code", href: "https://github.com/willfeldman/runflat", language: "JavaScript" },
     ],
     facts: [

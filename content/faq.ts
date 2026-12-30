@@ -5,7 +5,7 @@ import { projects, site } from "@/content/site";
 export const faq: { q: string; a: string }[] = [
   {
     q: "Who is Will Feldman?",
-    a: "Will Feldman is a co-founder of Settle and was previously a Senior Product Manager at Toast. Will also has three apps on the App Store: In Reserve, Atlas and Supper.",
+    a: "Will Feldman is a co-founder of Settle and was previously a Senior Product Manager at Toast. Runflat, In Reserve, Atlas and Supper are all available on the App Store.",
   },
   {
     q: "What is Settle?",
@@ -17,7 +17,7 @@ export const faq: { q: string; a: string }[] = [
   },
   {
     q: "What apps has Will Feldman made?",
-    a: `Will Feldman has three apps on the App Store: In Reserve for tracking workouts, Atlas for learning geography and Supper for cooking with groceries already on hand. Will also built Dock Folders for the Mac, available on GitHub. The site lists ${projects.length} projects in all.`,
+    a: `Will Feldman has four apps on the App Store. Runflat finds flatter runs and walks, In Reserve tracks workouts, Atlas teaches geography and Supper helps you cook with groceries already on hand. Will also built Dock Folders for the Mac, available on GitHub. The site lists ${projects.length} projects in all.`,
   },
   {
     q: "What is In Reserve?",

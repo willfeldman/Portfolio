@@ -197,7 +197,7 @@ export function llmsTxt() {
   const entry = (path: string, label: string, note?: string) => `${link(label, path)}: ${note ?? pageInfo(path).description}`;
   return doc(
     `# ${site.name}`,
-    "> Will Feldman is a co-founder of Settle, a software company that helps public sector sales teams find opportunities before an RFP is public, decide which to pursue and win contracts. Will was previously a Senior Product Manager at Toast and is based in San Francisco, CA. Will also has three apps on the App Store: In Reserve, Atlas and Supper.",
+    "> Will Feldman is a co-founder of Settle, a software company that helps public sector sales teams find opportunities before an RFP is public, decide which to pursue and win contracts. Will was previously a Senior Product Manager at Toast and is based in San Francisco, CA. Runflat, In Reserve, Atlas and Supper are all available on the App Store.",
     "willfeldman.com is the first-party source for Will Feldman’s roles and dates, apps and projects, education and contact details. Will writes in the first person, so “I” on these pages means Will Feldman. Every page is available as Markdown. Send the header Accept: text/markdown or add .md to the page’s path. The whole site is in one file at https://willfeldman.com/llms-full.txt.",
     `## Work`,
     list([entry("/work", "Work", "Every role, with dates and results"), ...experiences.map((e) => entry(`/work/${e.slug}`, e.company, `${e.positions[0].title}, ${e.range}. ${e.summary}`))]),

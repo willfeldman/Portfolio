@@ -42,16 +42,17 @@ export function Made() {
               </li>
             ))}
           </ul>
-          <p className="note apps__note">All three are on the App Store.</p>
+          <p className="note apps__note">Available on the App Store.</p>
         </div>
         <div className="made__side">
-          <Link className="made__map" href={page(runflat)}>
+          <div className="made__map">
             <Doodle name={runflat.slug} />
             <span>
-              <h3 className="heading">{runflat.title}</h3>
+              <h3 className="heading"><Link href={page(runflat)}>{runflat.title}</Link></h3>
               <span className="app__text">Find a flatter run or walk with the app and its open source route planner.</span>
+              <a className="note" href={runflat.links![0].href} aria-label="Runflat on the App Store">App Store ↗</a>
             </span>
-          </Link>
+          </div>
           <Link className="mac" href={page(dock)}>
             <span className="mac__art">
               <Laptop />

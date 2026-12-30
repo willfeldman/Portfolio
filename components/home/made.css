@@ -17,9 +17,13 @@ li:nth-child(2) > .app:hover .app__icon { rotate: 5deg; }
 .apps__note { position: absolute; left: calc(var(--phone) + 32px); bottom: 12px; margin: 0; color: var(--green); }
 
 .made__side { display: flex; flex-direction: column; gap: 40px; }
-.made__map { display: flex; align-items: center; gap: 20px; }
+.made__map { position: relative; display: flex; align-items: center; gap: 20px; }
 .made__map svg { width: 28%; height: auto; flex: none; rotate: -5deg; }
-.made__map:hover svg, .made__map:focus-visible svg { rotate: 3deg; }
+.made__map h3 a::after { content: ""; position: absolute; inset: 0; }
+.made__map h3 a:hover { text-decoration: underline wavy 2px var(--red); text-underline-offset: 6px; }
+.made__map .note { position: relative; display: inline-block; padding: 6px 0; color: var(--green); }
+.made__map .note:hover { text-decoration: underline; }
+.made__map:hover svg, .made__map:focus-within svg { rotate: 3deg; }
 @media (prefers-reduced-motion: no-preference) { .made__map svg { transition: rotate 0.3s var(--ease-arrive); } }
 .mac { display: block; }
 .mac__art { position: relative; display: block; width: 68%; margin-bottom: 12px; }
